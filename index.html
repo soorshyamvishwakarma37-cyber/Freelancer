@@ -1,9 +1,10 @@
+<!-- Generated standalone TRS frontend; requires the configured Firebase/server services for live data. -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#C6283D" />
+  <meta name="theme-color" content="#B92F50" />
   <meta name="description" content="TRS — The Royal Swaad. Discover the menu, order directly, and follow your delivery." />
   <title>TRS — The Royal Swaad</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+VFJTIOKAlCBUaGUgUm95YWwgU3dhYWQ8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj5BIHdoaXRlIGNyb3duIGFuZCBUUlMgbW9ub2dyYW0gb24gYSByZWQgcm91bmRlZCBzcXVhcmUuPC9kZXNjPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIxMjQiIGhlaWdodD0iMTI0IiByeD0iMzUiIGZpbGw9IiNDNjI4M0QiLz4KICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDgiIGhlaWdodD0iMTA4IiByeD0iMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y3QzZDRCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cGF0aCBkPSJtMjkgMzkgMTUgMTIgMjAtMjQgMjAgMjQgMTUtMTItNyAzNkgzNmwtNy0zNloiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMzkgODJoNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y3QzZDRCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI2NCIgeT0iMTA2IiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iR2VvcmdpYSwgJ1RpbWVzIE5ldyBSb21hbicsIHNlcmlmIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VFJTPC90ZXh0Pgo8L3N2Zz4K" />
@@ -905,9 +906,6 @@ body.intro-active { overflow: hidden; }
 .intro-progress span { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#741724,#C6283D,#E78B96); transform: scaleX(0); transform-origin: left center; animation: intro-progress 5s linear both; }
 .intro-foot { grid-column: 1; grid-row: 4; display: inline-flex; align-items: center; gap: 9px; color: #927F83; font-size: 10px; }
 .intro-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--clay); box-shadow: 0 0 0 4px rgba(198,40,61,.11); animation: intro-pulse 1.3s ease-in-out infinite; }
-.intro-skip { grid-column: 2; grid-row: 4; justify-self: end; display: inline-flex; align-items: center; gap: 10px; min-height: 39px; padding: 0 13px; border: 1px solid #EAD9DC; border-radius: 12px; color: #7B3A44; background: rgba(255,255,255,.85); font-size: 11px; font-weight: 800; transition: .18s ease; }
-.intro-skip:hover { border-color: #D58C96; color: #8F1F2F; background: #FFF4F5; transform: translateY(-1px); }
-.intro-skip span { font-size: 17px; line-height: 1; }
 .brand-intro.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
 @keyframes intro-emblem-in { from { opacity: 0; transform: translateY(17px) scale(.82) rotate(-8deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
 @keyframes intro-copy-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -963,7 +961,6 @@ body.intro-active { overflow: hidden; }
   .intro-journey { grid-column: 1; grid-row: 3; width: 100%; gap: clamp(9px,3vw,20px); padding: 13px 3px; font-size: 9px; letter-spacing: .08em; }
   .intro-progress { grid-column: 1; grid-row: 4; width: 100%; }
   .intro-foot { grid-column: 1; grid-row: 5; justify-self: center; font-size: 9px; }
-  .intro-skip { position: absolute; top: 10px; right: 10px; grid-column: auto; grid-row: auto; min-height: 34px; padding-inline: 10px; font-size: 10px; }
   .menu-grid { grid-template-columns: minmax(0,1fr); gap: 15px; }
   .menu-photo { height: clamp(180px,56vw,250px); }
   .menu-content { padding: 15px; }
@@ -1135,7 +1132,526 @@ body.intro-active { overflow: hidden; }
   .delivered-restaurant-rating { align-items: flex-start; }
 }
 
-  </style>
+/* TRS beauty pass — softer surfaces, clear hierarchy, and refined red accents */
+:root { --panel-border: #F0DEE2; --panel-radius: 23px; --panel-shadow: 0 16px 42px rgba(116,23,36,.065); }
+body { background: radial-gradient(ellipse at 8% 0%,rgba(198,40,61,.045),transparent 39%), linear-gradient(180deg,#FFFEFE 0%,#FCF8F8 48%,#FFFEFE 100%); }
+.topbar { border-bottom-color: rgba(116,23,36,.08); background: rgba(255,255,255,.90); box-shadow: 0 7px 28px rgba(116,23,36,.045); }
+.topbar-inner { gap: clamp(10px,1.8vw,24px); }
+.header-nav button { min-height: 36px; padding: 0 11px; border-radius: 999px; transition: color .18s ease, background .18s ease, transform .18s ease; }
+.header-nav button:hover { color: var(--clay); background: #FFF1F3; transform: translateY(-1px); }
+.header-nav button.active { color: var(--clay); background: #FFF1F3; }
+.location-trigger { border: 1px solid #F2E0E3; background: linear-gradient(135deg,#FFF4F5,#FFF); }
+.location-trigger:hover { border-color: #E7BAC1; background: #FFF0F2; }
+.icon-button, .profile-button { box-shadow: 0 4px 12px rgba(116,23,36,.035); }
+.marketplace { padding-top: clamp(20px,2.7vw,32px); }
+.market-hero { min-height: clamp(370px,37vw,430px); border-radius: 29px; box-shadow: 0 20px 54px rgba(116,23,36,.085); }
+.market-hero:after { content: ""; position: absolute; left: -220px; bottom: -360px; width: 430px; aspect-ratio: 1; border: 1px solid rgba(198,40,61,.09); border-radius: 50%; box-shadow: 0 0 0 27px rgba(198,40,61,.025),0 0 0 54px rgba(198,40,61,.018); pointer-events: none; }
+.market-eyebrow { color: #852131; }
+.market-hero p { color: #716267; }
+.discover-search { border-color: #EEDDE1; border-radius: 16px; box-shadow: 0 11px 30px rgba(116,23,36,.075); transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.discover-search:focus-within { border-color: #D98B95; box-shadow: 0 0 0 4px rgba(198,40,61,.075),0 14px 32px rgba(116,23,36,.08); transform: translateY(-1px); }
+.discover-search button { border-radius: 10px; }
+.art-ring { border-color: rgba(198,40,61,.20); }
+.art-ring.ring-two { border-color: rgba(198,40,61,.18); animation: trs-orbit 52s linear infinite; }
+.art-plate { border-color: #EAB9C1; box-shadow: 0 26px 50px rgba(116,23,36,.17),inset 0 0 0 1px rgba(255,255,255,.95); transition: transform .45s cubic-bezier(.2,.75,.2,1), box-shadow .45s ease; }
+.market-hero:hover .art-plate { transform: rotate(-5deg) translateY(-4px); box-shadow: 0 31px 56px rgba(116,23,36,.20),inset 0 0 0 1px rgba(255,255,255,.95); }
+.art-plate-inner { color: #741724; }
+.art-monogram { color: #741724; }
+.art-caption { color: #A14D5A; }
+.art-crown { color: #B42D40; }
+.art-leaf { color: #A52A3B; background: #fff; box-shadow: 0 10px 24px rgba(116,23,36,.11); }
+.market-actions .btn { min-height: 46px; border-radius: 14px; }
+.btn-primary { background: linear-gradient(135deg,#C6283D,#AA1F33); box-shadow: 0 10px 24px rgba(198,40,61,.20); }
+.btn-primary:hover { background: linear-gradient(135deg,#B52338,#8F192C); box-shadow: 0 13px 28px rgba(198,40,61,.25); }
+.btn-outline { border-color: #EAD9DD; background: rgba(255,255,255,.78); }
+.btn-outline:hover { border-color: #D9919A; color: #8E1E2E; background: #FFF5F6; }
+.category-pill { border-radius: 999px; transition: color .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease; }
+.category-pill:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(116,23,36,.07); }
+.category-pill.active { box-shadow: 0 7px 18px rgba(198,40,61,.17); }
+.menu-card { border-color: #F0DEE2; border-radius: 22px; box-shadow: 0 10px 30px rgba(116,23,36,.055); }
+.menu-card:hover { border-color: #E3B1B9; box-shadow: 0 21px 46px rgba(116,23,36,.12); }
+.menu-photo { background: #FFF1F3; }
+.menu-photo-empty { color: #AF2D3D; background: radial-gradient(circle at 50% 44%,#fff,#FCE9EC 78%,#F7DBE0); }
+.menu-title-row h3 { letter-spacing: -.035em; }
+.add-button { border-color: #F0C9CF; color: #8C1D2D; background: #FFF3F5; transition: color .18s ease,border-color .18s ease,background .18s ease,transform .18s ease; }
+.add-button:hover { border-color: #A51D31; background: #A51D31; transform: translateY(-1px); }
+.empty-menu { border-color: #E7C4CA; border-radius: 22px; background: linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,246,247,.94)); box-shadow: 0 12px 32px rgba(116,23,36,.045); }
+.account-strip, .track-preview, .promo-banner { box-shadow: 0 12px 30px rgba(116,23,36,.045); }
+.history-order-card { border-color: #EEDDE1; box-shadow: 0 12px 30px rgba(116,23,36,.055); }
+.delivered-ratings { border-color: #EBD3D7; background: radial-gradient(circle at 100% 0%,rgba(198,40,61,.055),transparent 31%),linear-gradient(112deg,#FFF1F3,#fff 74%); }
+.modal-overlay { background: rgba(54,8,18,.55); backdrop-filter: blur(9px); }
+.modal-panel { border-color: #F1D8DD; box-shadow: 0 32px 90px rgba(62,12,24,.27); }
+.footer { background: linear-gradient(180deg,#fff 0%,#FFF8F9 100%); }
+:where(button,a,input,textarea,select):focus-visible { outline: 3px solid rgba(198,40,61,.32); outline-offset: 3px; }
+@keyframes trs-orbit { to { transform: rotate(360deg); } }
+@media (max-width: 760px) {
+  .marketplace { padding-top: 17px; }
+  .market-hero { border-radius: 23px; }
+  .market-hero:after { left: -255px; bottom: -390px; }
+  .market-art { min-height: 198px; }
+  .market-actions .btn { min-height: 43px; }
+}
+@media (max-width: 420px) {
+  .market-hero { padding-inline: 17px; }
+  .discover-search { gap: 6px; padding-left: 10px; }
+  .discover-search button { padding-inline: 7px; }
+  .restaurant-rating-link { padding-inline: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-ring.ring-two { animation: none; }
+}
+
+/* Full-screen TRS welcome — no dismiss/skip control */
+.brand-intro { padding: 0; place-items: stretch; background: radial-gradient(circle at 50% 38%,#fff 0%,#FFF9FA 38%,#F7E0E4 100%); }
+.brand-intro-card {
+  width: 100%; max-width: none; min-height: 100vh; min-height: 100dvh; max-height: none;
+  grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto auto auto;
+  align-content: center; justify-items: center; row-gap: clamp(15px,2.8vh,28px); column-gap: 0;
+  padding: clamp(26px,6vw,80px); overflow: hidden; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.brand-intro-card:before { width: min(62vw,690px); height: auto; aspect-ratio: 1; right: -12vw; top: -25vw; border-color: rgba(198,40,61,.10); box-shadow: 0 0 0 34px rgba(198,40,61,.022),0 0 0 72px rgba(198,40,61,.016); }
+.intro-orbit { width: clamp(210px,33vw,410px); left: 50%; top: 25%; transform: translate(-50%,-50%); }
+.intro-orbit.orbit-two { width: clamp(260px,39vw,480px); }
+.intro-emblem-wrap { grid-column: 1; grid-row: 1; width: 100%; min-height: 0; }
+.intro-emblem-wrap:before { width: clamp(140px,20vw,230px); background: rgba(198,40,61,.10); filter: blur(28px); }
+.intro-emblem { width: clamp(132px,17vw,205px); border-radius: 30%; }
+.intro-copy { grid-column: 1; grid-row: 2; text-align: center; }
+.intro-copy h1 { font-size: clamp(44px,7.4vw,88px); }
+.intro-copy > p { margin-top: clamp(11px,2vh,19px); }
+.intro-journey { grid-column: 1; grid-row: 3; width: min(470px,100%); }
+.intro-progress { grid-column: 1; grid-row: 4; width: min(440px,78vw); }
+.intro-foot { grid-column: 1; grid-row: 5; justify-self: center; }
+@media (max-width: 620px) {
+  .brand-intro { padding: 0; }
+  .brand-intro-card { width: 100%; min-height: 100vh; min-height: 100dvh; max-height: none; gap: clamp(14px,2.6vh,23px); padding: max(27px,env(safe-area-inset-top)) 18px max(25px,env(safe-area-inset-bottom)); }
+  .intro-orbit { top: 25%; width: 180px; }
+  .intro-orbit.orbit-two { width: 220px; }
+  .intro-emblem-wrap { grid-row: 1; min-height: 0; }
+  .intro-emblem-wrap:before { width: 118px; }
+  .intro-emblem { width: clamp(104px,30vw,145px); }
+  .intro-copy { grid-row: 2; }
+  .intro-copy h1 { font-size: clamp(38px,10.8vw,56px); }
+  .intro-copy > p { font-size: 15px; }
+  .intro-journey { grid-row: 3; gap: clamp(8px,3.2vw,17px); padding: 13px 2px; font-size: 8px; }
+  .intro-progress { grid-row: 4; width: min(420px,82vw); }
+  .intro-foot { grid-row: 5; }
+}
+@media (max-height: 560px) and (min-width: 621px) {
+  .brand-intro-card { row-gap: 10px; padding-block: 14px; }
+  .intro-emblem { width: clamp(86px,16vh,132px); }
+  .intro-copy h1 { font-size: clamp(36px,7.5vh,58px); }
+  .intro-copy > p { margin-top: 8px; }
+}
+
+.profile-access-grid { display: grid; gap: 9px; margin-top: 17px; }
+.profile-access-card { width: 100%; min-height: 58px; padding: 9px 12px; border: 1px solid #EFDEE1; border-radius: 15px; display: grid; grid-template-columns: 36px minmax(0,1fr) 18px; align-items: center; gap: 10px; color: #741724; background: linear-gradient(100deg,#FFF7F8,#fff); text-align: left; transition: border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease; }
+.profile-access-card:hover { border-color: #DFAAB2; background: #FFF1F3; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(116,23,36,.07); }
+.profile-access-card > svg:first-child { width: 36px; height: 36px; padding: 9px; border-radius: 12px; color: #B3263A; background: #FCE9EC; }
+.profile-access-card > svg:last-child { color: #A7747B; }
+.profile-access-card span { min-width: 0; }
+.profile-access-card strong, .profile-access-card small { display: block; }
+.profile-access-card strong { font-size: 11px; }
+.profile-access-card small { margin-top: 3px; color: #8B797D; font-size: 9px; }
+.profile-access-note { margin: 11px 2px 0; color: #89777B; font-size: 9px; line-height: 1.55; text-align: center; }
+.partner-application-form { display: grid; gap: 16px; }
+.partner-application-list { display: grid; gap: 11px; }
+.partner-application-card { padding: 16px; border: 1px solid #F0DEE2; border-radius: 17px; background: linear-gradient(130deg,#FFFCFC,#FFF6F7); box-shadow: 0 8px 22px rgba(116,23,36,.04); }
+.partner-application-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.partner-application-head strong, .partner-application-head small { display: block; }
+.partner-application-head strong { color: var(--forest); font-size: 12px; }
+.partner-application-head small { margin-top: 4px; color: #8B797D; font-size: 9px; overflow-wrap: anywhere; }
+.partner-application-meta { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 13px; padding: 12px 0; border-top: 1px solid #F1E2E5; border-bottom: 1px solid #F1E2E5; }
+.partner-application-meta small, .partner-application-meta strong { display: block; }
+.partner-application-meta small { color: #9A878B; font-size: 8px; }
+.partner-application-meta strong { margin-top: 3px; color: #5E4B4F; font-size: 10px; overflow-wrap: anywhere; }
+.partner-application-card > p { margin: 11px 0 0; color: #6F5F62; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.partner-application-date { display: block; margin-top: 10px; color: #9A878B; font-size: 8px; }
+.partner-application-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+@media (max-width: 620px) {
+  .partner-application-meta { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .mobile-bottom-nav { padding-inline: 4px; }
+  .mobile-bottom-nav button { min-width: 0; flex: 1; }
+}
+
+/* Royal Swaad expanded color story: berry, aubergine, saffron, and peacock teal */
+:root {
+  --forest: #392044;
+  --forest-2: #542A61;
+  --forest-3: #80507E;
+  --cream: #FFF9F2;
+  --paper: #FFFFFF;
+  --ink: #2C2031;
+  --muted: #7E7180;
+  --line: #EAE0E8;
+  --gold: #E7AE4E;
+  --gold-2: #FFF0D5;
+  --clay: #B92F50;
+  --mint: #E8F4EF;
+  --shadow: 0 18px 48px rgba(57,32,68,.09);
+}
+body { background: radial-gradient(ellipse at 8% 0%,rgba(231,174,78,.095),transparent 34%),radial-gradient(ellipse at 92% 5%,rgba(83,48,125,.075),transparent 30%),linear-gradient(180deg,#FFFEFC 0%,#FFF9F2 54%,#FFFDFB 100%); }
+.topbar { border-bottom-color: rgba(57,32,68,.09); box-shadow: 0 8px 28px rgba(57,32,68,.06); }
+.brand-tag { color: #90708C; }
+.header-nav button.active, .header-nav button:hover { color: #4F2B60; background: #F3EAF5; }
+.location-trigger { border-color: #EEE0C6; background: linear-gradient(135deg,#FFF3DB,#FFF9EE 72%); }
+.location-icon { color: #B57A22; }
+.profile-avatar { color: #593264; background: #F0E6F3; }
+.market-hero {
+  border-color: #EDE1EB;
+  background: radial-gradient(circle at 86% 20%,rgba(45,137,128,.10),transparent 24%),radial-gradient(circle at 79% 86%,rgba(231,174,78,.17),transparent 25%),linear-gradient(112deg,#fff 0%,#FFFCF7 57%,#FBF3E7 100%);
+  box-shadow: 0 20px 56px rgba(57,32,68,.09);
+}
+.market-hero:before { border-color: rgba(115,75,136,.16); box-shadow: 0 0 0 34px rgba(115,75,136,.035),0 0 0 68px rgba(231,174,78,.035); }
+.market-hero:after { border-color: rgba(45,137,128,.12); box-shadow: 0 0 0 27px rgba(45,137,128,.026),0 0 0 54px rgba(231,174,78,.028); }
+.market-eyebrow { color: #5E386A; }
+.market-eyebrow i { color: #C69A4D; }
+.discover-search { border-color: #E9DFE8; }
+.discover-search > span { color: #2C8A81; }
+.discover-search:focus-within { border-color: #C69A4D; box-shadow: 0 0 0 4px rgba(231,174,78,.15),0 14px 32px rgba(57,32,68,.075); }
+.art-ring.ring-one { border-color: rgba(185,47,80,.23); }
+.art-ring.ring-two { border-color: rgba(45,137,128,.22); }
+.art-plate { border-color: #DAB66C; background: radial-gradient(circle at 34% 25%,#fff 0%,#FFF8EA 50%,#F6E6C8 100%); box-shadow: 0 27px 52px rgba(57,32,68,.16),inset 0 0 0 1px rgba(255,255,255,.95); }
+.art-plate:before, .art-plate-inner { border-color: rgba(189,139,54,.35); }
+.art-plate-inner { color: #4A2B55; background: radial-gradient(circle at 35% 28%,#fff 0%,#F9F2FA 65%,#F1E8F4 100%); }
+.art-monogram { color: #392044; }
+.art-crown { color: #B92F50; }
+.art-caption { color: #9B712E; }
+.art-leaf { color: #247C74; background: #F1FBF7; }
+.btn-primary { background: linear-gradient(135deg,#C23A58 0%,#A9274A 62%,#922342 100%); box-shadow: 0 10px 24px rgba(185,47,80,.20); }
+.btn-primary:hover { background: linear-gradient(135deg,#AD2B4B,#7D1D3B); box-shadow: 0 13px 28px rgba(185,47,80,.25); }
+.btn-dark { background: linear-gradient(135deg,#4A2857,#321B3D); }
+.btn-dark:hover { background: linear-gradient(135deg,#5B3269,#3B2148); }
+.btn-outline:hover { border-color: #78B9AE; color: #236D66; background: #F0FAF7; }
+.category-pill.active { border-color: #B92F50; background: linear-gradient(135deg,#C23A58,#A9274A); box-shadow: 0 7px 18px rgba(185,47,80,.18); }
+.menu-card { border-color: #ECE2EC; box-shadow: 0 10px 30px rgba(57,32,68,.06); }
+.menu-card:hover { border-color: #D7C2DD; box-shadow: 0 21px 46px rgba(57,32,68,.13); }
+.menu-photo-empty { color: #76518A; background: radial-gradient(circle at 28% 25%,#FFF8E8 0%,#F8EEF9 48%,#E4F4EF 100%); }
+.food-badge { background: rgba(57,32,68,.84); }
+.add-button { border-color: #B8DAD3; color: #216A63; background: linear-gradient(135deg,#F0FAF6,#E7F5F0); }
+.add-button:hover { border-color: #247C74; color: #fff; background: linear-gradient(135deg,#318C82,#24746D); }
+.restaurant-rating-link { border-color: #ECD6AD; color: #78551E; background: linear-gradient(135deg,#FFF8E9,#fff); }
+.restaurant-rating-link:hover { border-color: #D5AD65; color: #5B3C15; background: #FFF1D4; }
+.restaurant-rating-link svg { fill: #D49A32; stroke: #D49A32; }
+.promo-banner { border-color: #E9D4AA; background: radial-gradient(circle at 6% 0%,rgba(255,255,255,.8),transparent 38%),linear-gradient(115deg,#FFF0D2,#F7E7F5 62%,#EAF5F1); }
+.promo-code { border-color: #C6A158; color: #70501C; background: rgba(255,255,255,.78); }
+.track-preview { border-color: #CDE5DE; background: linear-gradient(112deg,#ECF8F3 0%,#F6F2F8 58%,#FFF7E8 100%); }
+.track-status-art { border-color: #D5EAE4; background: radial-gradient(circle at 82% 12%,#E4F4EF,transparent 56%),linear-gradient(135deg,#fff,#F7F2F9); }
+.track-status-icon { background: linear-gradient(135deg,#328C82,#236C67); box-shadow: 0 7px 18px rgba(45,137,128,.20); }
+.delivered-ratings { border-color: #E3D4EA; background: radial-gradient(circle at 100% 0%,rgba(115,75,136,.085),transparent 32%),radial-gradient(circle at 0% 100%,rgba(231,174,78,.12),transparent 30%),linear-gradient(112deg,#FBF4FC,#fff 74%); }
+.delivered-check { background: linear-gradient(135deg,#C23A58,#8F2544); }
+.restaurant-review-summary { border-color: #E7DAEB; background: linear-gradient(110deg,#F7F0F8,#FFF8E9 85%); }
+.restaurant-review-summary > strong { color: #4A2857; }
+.restaurant-review-summary > strong span { color: #2C8A81; }
+.review-stars-static, .rating-score { color: #B92F50; }
+.rating-score svg { fill: #D49A32; stroke: #D49A32; }
+.profile-access-card:nth-child(1) > svg:first-child { color: #6D4380; background: #F1EAF4; }
+.profile-access-card:nth-child(2) { border-color: #D2E9E3; background: linear-gradient(100deg,#F0FAF6,#fff); }
+.profile-access-card:nth-child(2) > svg:first-child { color: #267A72; background: #E3F3EE; }
+.profile-access-card:nth-child(2):hover { border-color: #93C8BC; background: #ECF8F4; }
+.partner-application-card { border-color: #E4D8E8; background: linear-gradient(130deg,#FFF,#FBF5FC 62%,#F0F8F5); box-shadow: 0 9px 24px rgba(57,32,68,.055); }
+.partner-application-meta { border-color: #EAE0E8; }
+.modal-overlay { background: rgba(38,20,47,.58); }
+.modal-panel { border-color: #E7DCEB; box-shadow: 0 32px 90px rgba(38,20,47,.29); }
+.footer { background: linear-gradient(180deg,#fff 0%,#FBF6FB 52%,#FFFAF0 100%); }
+:where(button,a,input,textarea,select):focus-visible { outline-color: rgba(45,137,128,.50); }
+/* Fullscreen intro uses the expanded, still TRS-owned color palette. */
+.brand-intro { background: radial-gradient(circle at 50% 35%,#fff 0%,#FFF8E9 28%,#F9EFFA 66%,#EAF6F2 100%); }
+.brand-intro:before, .brand-intro:after { border-color: rgba(115,75,136,.15); }
+.brand-intro:after { border-color: rgba(45,137,128,.14); }
+.brand-intro-card:before { border-color: rgba(231,174,78,.19); box-shadow: 0 0 0 34px rgba(185,47,80,.025),0 0 0 72px rgba(45,137,128,.02); }
+.intro-emblem-wrap:before { background: radial-gradient(circle,#F4DFB9 0%,rgba(185,47,80,.10) 45%,transparent 72%); }
+.intro-orbit { border-color: rgba(185,47,80,.19); }
+.intro-orbit.orbit-two { border-color: rgba(45,137,128,.18); }
+.intro-kicker { color: #6B4279; }
+.intro-kicker:before { background: linear-gradient(90deg,#D5A94F,#B92F50); }
+.intro-copy h1 { color: #392044; }
+.intro-copy h1 span { color: #B92F50; }
+.intro-copy > p { color: #6D5C70; }
+.intro-journey { border-color: rgba(115,75,136,.15); color: #58465F; }
+.intro-journey i { color: #2C8A81; }
+.intro-progress { background: linear-gradient(90deg,#F3E7F4,#FFF0D4,#E2F2EC); }
+.intro-progress span { background: linear-gradient(90deg,#B92F50,#E7AE4E,#2C8A81); }
+.intro-status-dot { background: #D49A32; box-shadow: 0 0 0 4px rgba(231,174,78,.17); }
+.review-form-note { color: #58465F; background: linear-gradient(100deg,#F5EDF7,#EFF8F4); }
+@media (prefers-reduced-motion: reduce) {
+  .art-ring.ring-two { animation: none; }
+}
+
+/* Full-spectrum polish — expressive accents, calm surfaces, readable contrast */
+:root {
+  --spectrum-berry: #B92F50;
+  --spectrum-plum: #392044;
+  --spectrum-gold: #D49A32;
+  --spectrum-teal: #2C8A81;
+  --spectrum-coral: #E67F62;
+  --spectrum-sky: #4C91B8;
+  --spectrum-leaf: #538467;
+  --spectrum-violet: #8070B7;
+  --spectrum-rose: #CB73A1;
+  --spectrum-orange: #C96F3E;
+  --spectrum-blue: #4673A0;
+}
+body {
+  background:
+    radial-gradient(ellipse at 6% 9%,rgba(231,174,78,.105),transparent 22%),
+    radial-gradient(ellipse at 94% 18%,rgba(76,145,184,.065),transparent 21%),
+    radial-gradient(ellipse at 0% 52%,rgba(203,115,161,.045),transparent 18%),
+    radial-gradient(ellipse at 100% 72%,rgba(44,138,129,.06),transparent 21%),
+    linear-gradient(180deg,#FFFEFC 0%,#FFF9F5 43%,#FCF9FF 78%,#FFFCF7 100%);
+}
+.topbar { background: linear-gradient(105deg,rgba(255,255,255,.97),rgba(250,245,252,.96) 54%,rgba(241,249,247,.97)); }
+.brand-mark { color: #FFE1A2; background: linear-gradient(140deg,#6A3B78,#A82F59 78%,#BE614D); box-shadow: 0 7px 18px rgba(87,42,93,.20); }
+.brand-name { color: #392044; }
+.header-nav button { border-radius: 10px; transition: color .18s ease,background .18s ease; }
+.header-nav button.active, .header-nav button:hover { color: #513062; background: #F2EAF7; }
+.location-trigger { border: 1px solid #EEDCAD; color: #59452B; background: linear-gradient(130deg,#FFF1D0,#FFF9ED); }
+.location-trigger:hover { background: linear-gradient(130deg,#FFE9B6,#FFF4DB); }
+.location-icon { color: #B87923; }
+.profile-button:hover, .icon-button:hover { border-color: #C8B4D4; color: #573363; background: #FBF7FC; }
+.mode-pill { color: #276E67; background: #E8F5F1; }
+.mode-dot { background: #4D9975; }
+.market-hero {
+  border-color: #E6DCEB;
+  background:
+    radial-gradient(circle at 79% 18%,rgba(230,127,98,.15),transparent 20%),
+    radial-gradient(circle at 89% 78%,rgba(44,138,129,.13),transparent 22%),
+    radial-gradient(circle at 12% 100%,rgba(128,112,183,.11),transparent 27%),
+    linear-gradient(116deg,#FFFFFF 0%,#FFF8EF 43%,#F8F2FB 76%,#EFF8F4 100%);
+  box-shadow: 0 22px 58px rgba(57,32,68,.10);
+}
+.market-eyebrow { color: #654573; }
+.market-eyebrow i { color: #D49A32; }
+.market-hero h1 { color: #392044; }
+.market-hero h1 em { color: #B92F50; }
+.market-hero p { color: #6C5D70; }
+.art-ring.ring-one { border-color: rgba(203,115,161,.27); }
+.art-ring.ring-two { border-color: rgba(76,145,184,.23); }
+.art-plate { border-color: #D9B866; background: radial-gradient(circle at 34% 25%,#FFFFFF 0%,#FFF5DF 50%,#F5E2B9 100%); box-shadow: 0 26px 55px rgba(57,32,68,.17),inset 0 0 0 1px rgba(255,255,255,.96); }
+.art-plate-inner { color: #4B2D56; background: radial-gradient(circle at 30% 24%,#FFFFFF 0%,#F5EFFB 67%,#E9F5F1 100%); }
+.art-crown { color: #B92F50; }
+.art-leaf { color: #277C6E; background: #E8F6EF; }
+.hero-floating.one .float-icon { color: #B35E47; background: #FCE8E0; }
+.hero-floating.two .float-icon { color: #4D73A4; background: #E9F1FB; }
+.discover-search { border-color: #E5DDEA; background: rgba(255,255,255,.94); box-shadow: 0 13px 33px rgba(57,32,68,.07); }
+.discover-search > span { color: #2C8A81; }
+.discover-search:focus-within { border-color: #6AAEA2; box-shadow: 0 0 0 4px rgba(44,138,129,.12),0 14px 32px rgba(57,32,68,.08); }
+.trust-strip { gap: 8px; padding: 10px; border-color: #E8DDEA; border-radius: 22px; background: linear-gradient(130deg,rgba(255,255,255,.97),rgba(248,242,250,.9) 55%,rgba(255,248,230,.94)); box-shadow: 0 12px 30px rgba(57,32,68,.055); }
+.trust-item { min-width: 0; padding: 11px; border: 0 !important; border-radius: 15px; background: rgba(255,255,255,.84); box-shadow: 0 4px 15px rgba(57,32,68,.035); }
+.trust-item:nth-child(4n+1) .trust-icon { color: #B92F50; background: #FCE9ED; }
+.trust-item:nth-child(4n+2) .trust-icon { color: #2C8A81; background: #E6F5F0; }
+.trust-item:nth-child(4n+3) .trust-icon { color: #A7731F; background: #FFF2D7; }
+.trust-item:nth-child(4n) .trust-icon { color: #8070B7; background: #F0ECFA; }
+.trust-item strong { color: #392044; }
+.trust-item span { color: #817384; }
+.section-heading .kicker, .panel-top .kicker { color: #B92F50; }
+.section-heading h2, .track-heading h1, .admin-heading h1 { color: #392044; }
+.text-button { color: #287E75; }
+.text-button:hover { color: #B92F50; }
+.category-pill { border-color: #E5DCEA; color: #716276; background: rgba(255,255,255,.82); }
+.category-pill:hover { border-color: #BB9CCB; color: #533061; background: #F8F2FA; }
+.category-pill.active { border-color: #8A477B; background: linear-gradient(125deg,#59336F,#A83C69); box-shadow: 0 7px 18px rgba(91,50,112,.18); }
+.menu-search input { border-color: #E6DDE9; background: rgba(255,255,255,.9); }
+.menu-search input:focus { border-color: #5EA99E; box-shadow: 0 0 0 3px rgba(44,138,129,.11); }
+.menu-card { border-color: #E8E0EB; box-shadow: 0 10px 30px rgba(57,32,68,.055); }
+.menu-card:hover { border-color: #CBB5D6; box-shadow: 0 21px 46px rgba(57,32,68,.13); }
+.menu-photo { background: linear-gradient(135deg,#FBE8E4,#F7F0FB 52%,#E8F6F0); }
+.menu-photo-empty { color: #74518A; background: radial-gradient(circle at 25% 24%,#FFF5DD 0%,#F7EAF8 48%,#DFF3ED 100%); }
+.food-badge { background: rgba(57,32,68,.86); }
+.veg-mark { border-color: #47855E; }
+.veg-mark:after { background: #47855E; }
+.rating { color: #A87419; }
+.price-now { color: #4B2D56; }
+.discount-tag { color: #B75248; }
+.add-button { border-color: #B8DAD3; color: #216A63; background: linear-gradient(135deg,#EFF9F5,#E5F4EE); }
+.add-button:hover { border-color: #287B72; background: linear-gradient(135deg,#398F83,#24726B); }
+.qty-control { background: linear-gradient(130deg,#583366,#783D71); }
+.empty-menu { border-color: #CBB8D3; color: #705F76; background: linear-gradient(130deg,#FBF5FC,#FFF9ED 58%,#EFF8F4); }
+.promo-banner { border-color: #E5D0A6; background: radial-gradient(circle at 4% 0%,rgba(255,255,255,.8),transparent 35%),linear-gradient(115deg,#FFF0D1 0%,#FCEAE9 35%,#F2E9F7 68%,#E6F4EF 100%); }
+.promo-code { border-color: #C59A4D; color: #75511D; background: rgba(255,255,255,.8); }
+.track-preview { border-color: #D8E8E2; background: linear-gradient(112deg,#EAF7F1 0%,#F0ECF7 52%,#FFF4DF 100%); }
+.track-status-art { border-color: #E4D8EB; background: radial-gradient(circle at 82% 12%,#E2F3ED,transparent 56%),linear-gradient(135deg,#FFF,#F8F0F9 65%,#FFF7E9); }
+.track-status-icon { background: linear-gradient(135deg,#378E83,#236D67); box-shadow: 0 7px 18px rgba(44,138,129,.20); }
+.track-preview-copy .kicker { color: #287E75; }
+.mini-map { border-color: #D7E7E0; background-color: #EAF2E8; }
+.mini-route { border-color: #8A6FA5; }
+.mini-pin.store { background: #D05C5F; }
+.mini-pin.rider { background: #4C91B8; }
+.mini-pin.home { background: #538467; }
+.map-caption { color: #51425B; background: rgba(255,255,255,.9); }
+.tracking-map-card, .track-side-card { border-color: #E6DDE9; box-shadow: 0 10px 29px rgba(57,32,68,.055); }
+.tracking-map-header { border-bottom-color: #EAE2EC; }
+.live-map { background-color: #E9F2EA; }
+.map-route-line { stroke: #2C8A81; }
+.map-marker.restaurant { background: #D45C5C; }
+.map-marker.rider { background: #4C91B8; }
+.map-marker.customer { background: #538467; }
+.legend-dot { background: #538467; }
+.legend-dot.restaurant { background: #D45C5C; }
+.legend-dot.rider { background: #4C91B8; }
+.live-indicator { color: #367E59; }
+.eta-box { border: 1px solid #E7DCEC; background: linear-gradient(125deg,#F1EAF7,#EAF7F2 62%,#FFF5DF); }
+.eta-icon { color: #2C8A81; background: #E1F3ED; }
+.status-step.complete { color: #286F67; }
+.status-step.complete .step-dot { border-color: #2C8A81; background: #2C8A81; }
+.status-step.current .step-dot { border-color: #D49A32; box-shadow: 0 0 0 4px rgba(231,174,78,.20); }
+.driver-avatar { color: #644378; background: linear-gradient(135deg,#F0E8F7,#FCE8E3); }
+.driver-contact { border-color: #E8DDEA; background: linear-gradient(110deg,#FFF,#FBF6FC); }
+.order-detail-list { border-top-color: #EAE1EC; }
+.order-detail-line strong { color: #50345E; }
+.delivered-ratings { border-color: #E2D3EA; background: radial-gradient(circle at 100% 0%,rgba(128,112,183,.12),transparent 34%),radial-gradient(circle at 0% 100%,rgba(231,174,78,.16),transparent 31%),linear-gradient(112deg,#FCF4FB,#FFF 68%,#F0F8F4); }
+.delivered-check { background: linear-gradient(135deg,#C23A58,#8F2544); }
+.restaurant-review-summary { border-color: #E5D8EC; background: linear-gradient(115deg,#F4EDF8,#FFF6DF 72%,#ECF7F3); }
+.restaurant-review-summary > strong { color: #4A2857; }
+.restaurant-review-summary > strong span { color: #2C8A81; }
+.review-stars-static, .rating-score { color: #B92F50; }
+.rating-score svg { fill: #D49A32; stroke: #D49A32; }
+.profile-access-card:nth-child(1) { border-color: #E2D4EB; color: #573365; background: linear-gradient(105deg,#F5EEF8,#FFF); }
+.profile-access-card:nth-child(1) > svg:first-child { color: #7653A0; background: #EEE8F7; }
+.profile-access-card:nth-child(1):hover { border-color: #BAA5D0; background: #F5EFF9; }
+.profile-access-card:nth-child(2) { border-color: #D1E8E1; color: #286F67; background: linear-gradient(105deg,#EFF9F4,#FFF); }
+.profile-access-card:nth-child(2) > svg:first-child { color: #287E75; background: #E3F3EE; }
+.profile-access-card:nth-child(2):hover { border-color: #91C6B9; background: #EAF7F2; }
+.profile-access-note { color: #786A7E; }
+.admin-sidebar { border-color: #E5DCEA; background: linear-gradient(160deg,#FFF 0%,#F9F5FB 72%,#F2F8F5 100%); }
+.admin-side-label { color: #887494; }
+.admin-tab { border-radius: 12px; transition: color .18s ease,background .18s ease,transform .18s ease; }
+.admin-tab:hover { color: #563366; background: #F1EAF6; transform: translateX(2px); }
+.admin-tab.active { color: #FFF; background: linear-gradient(120deg,#513064,#85517F); box-shadow: 0 7px 18px rgba(81,48,100,.21); }
+.admin-panel { border-color: #E7DDEA; background: linear-gradient(145deg,#FFF,#FFFEFC 68%,#FBF7FC); box-shadow: 0 15px 40px rgba(57,32,68,.07); }
+.panel-top h2 { color: #392044; }
+.stats-grid { gap: 12px; }
+.stat-card { position: relative; min-height: 112px; overflow: hidden; border-color: #EAE1EC; border-radius: 17px; background: linear-gradient(145deg,#FFF,#FCF8FD); box-shadow: 0 8px 22px rgba(57,32,68,.045); }
+.stat-card:before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg,#B92F50,#CB73A1); }
+.stat-card:nth-child(4n+2) { background: linear-gradient(145deg,#FFF,#F1F9F6); }
+.stat-card:nth-child(4n+2):before { background: linear-gradient(90deg,#2C8A81,#70B7A9); }
+.stat-card:nth-child(4n+3) { background: linear-gradient(145deg,#FFF,#FFF8E9); }
+.stat-card:nth-child(4n+3):before { background: linear-gradient(90deg,#D49A32,#EBCB79); }
+.stat-card:nth-child(4n) { background: linear-gradient(145deg,#FFF,#F4F0FB); }
+.stat-card:nth-child(4n):before { background: linear-gradient(90deg,#8070B7,#B7A4D8); }
+.stat-label { color: #7B6D80; }
+.stat-icon { width: 31px; height: 31px; border-radius: 11px; color: #72518E; background: #F1EAF6; }
+.stat-card:nth-child(4n+2) .stat-icon { color: #287E75; background: #E6F5F0; }
+.stat-card:nth-child(4n+3) .stat-icon { color: #A7731F; background: #FFF0D1; }
+.stat-card:nth-child(4n) .stat-icon { color: #6D5AA6; background: #EEEAF8; }
+.stat-value { color: #392044; }
+.subpanel { border-color: #E9E0EC; border-radius: 17px; background: rgba(255,255,255,.92); }
+.subpanel-head { padding-bottom: 10px; border-bottom: 1px solid #F0E7F0; }
+.subpanel-head strong { color: #392044; }
+.subpanel-head button { color: #287E75; }
+.data-table th { border-bottom-color: #EAE1EC; color: #8D7B92; }
+.data-table td { border-bottom-color: #F3EDF4; }
+.data-table tbody tr:hover { background: #FCF8FD; }
+.status-badge { border: 1px solid #CBE6DC; color: #247468; background: #EAF7F1; }
+.status-badge.is-warm { border-color: #F0DCA9; color: #89601B; background: #FFF4DA; }
+.status-badge.is-gray { border-color: #E6DDED; color: #786788; background: #F4EFF7; }
+.admin-menu-row { border-color: #EAE1EC; background: linear-gradient(110deg,#FFF,#FCF8FD); }
+.admin-menu-row:nth-child(3n+2) { background: linear-gradient(110deg,#F3FAF7,#FFF 62%); }
+.admin-menu-row:nth-child(3n) { background: linear-gradient(110deg,#FFFAF0,#FFF 62%); }
+.admin-menu-name strong, .admin-menu-price { color: #50345E; }
+.small-icon-button:hover { border-color: #C7A95E; color: #5B3270; background: #FFF7E6; }
+.form-field label, .field-label { color: #604C69; }
+.form-field input, .form-field textarea, .form-field select, .text-input { border-color: #E7DCEB; background: #FFFEFF; }
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus, .text-input:focus, .admin-order-card select:focus, .admin-order-card input:focus { border-color: #62AFA4; box-shadow: 0 0 0 4px rgba(44,138,129,.12); }
+.check-row { color: #66556C; }
+.check-row input { accent-color: #2C8A81; }
+.setting-callout { border: 1px solid #D8E9E4; color: #456A66; background: linear-gradient(100deg,#EFF8F4,#F7F1F9); }
+.restaurant-switch { color: #685372; }
+.toggle-switch { background: #D9D0DF; }
+.toggle-switch.on { background: linear-gradient(90deg,#2C8A81,#67B6A8); }
+.admin-order-card { border-color: #EAE1EC; border-left: 4px solid #B92F50; background: linear-gradient(105deg,#FFFAFB,#FFF 45%); }
+.admin-order-card:nth-child(3n+2) { border-left-color: #2C8A81; background: linear-gradient(105deg,#F5FBF8,#FFF 45%); }
+.admin-order-card:nth-child(3n) { border-left-color: #D49A32; background: linear-gradient(105deg,#FFFBF1,#FFF 45%); }
+.admin-order-card strong { color: #392044; }
+.admin-order-card select, .admin-order-card input { border-color: #E6DDE9; border-radius: 10px; }
+.partner-banner { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.2); background: radial-gradient(circle at 90% 8%,rgba(231,174,78,.30),transparent 24%),radial-gradient(circle at 2% 95%,rgba(44,138,129,.35),transparent 30%),radial-gradient(circle at 80% 95%,rgba(203,115,161,.18),transparent 35%),linear-gradient(125deg,#392044 0%,#593268 51%,#853A66 100%); box-shadow: 0 22px 52px rgba(57,32,68,.22); }
+.partner-banner:after { content: ""; position: absolute; right: -90px; bottom: -190px; width: 360px; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; box-shadow: 0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(231,174,78,.075); pointer-events: none; }
+.partner-banner > * { position: relative; z-index: 1; }
+.partner-banner .hero-eyebrow { color: #F4D18A; }
+.partner-banner h1 { color: #FFF8EF; }
+.partner-banner p { color: rgba(255,255,255,.78); }
+.partner-online { border-color: rgba(255,255,255,.30); color: #FFF4DC; background: rgba(255,255,255,.08); backdrop-filter: blur(8px); }
+.partner-online:before { background: #7ED1AE; box-shadow: 0 0 0 4px rgba(126,209,174,.18); }
+.partner-stats { border-top-color: rgba(255,255,255,.22); }
+.partner-stats span:nth-child(1) strong { color: #FFE0A0; }
+.partner-stats span:nth-child(2) strong { color: #AFE0D4; }
+.partner-stats span:nth-child(3) strong { color: #E7CBF1; }
+.delivery-card { border-color: #DFEAE8; border-left: 4px solid #2C8A81; background: linear-gradient(105deg,#F6FBF8,#FFF 42%); }
+.delivery-card:nth-child(3n+2) { border-left-color: #8070B7; background: linear-gradient(105deg,#FAF6FC,#FFF 42%); }
+.delivery-card:nth-child(3n) { border-left-color: #D49A32; background: linear-gradient(105deg,#FFFAF0,#FFF 42%); }
+.delivery-card-head, .delivery-actions { border-bottom-color: #E9E3EB; border-top-color: #E9E3EB; }
+.route-dot { background: #D45C5C; box-shadow: 0 0 0 1px #D45C5C; }
+.route-dot.end { background: #538467; box-shadow: 0 0 0 1px #538467; }
+.delivery-route-line:before { border-left-color: #91B8AC; }
+.empty-state { border-color: #D3C3DC; background: linear-gradient(130deg,#FBF5FC,#FFF9EE 65%,#EFF8F4); }
+.empty-state strong { color: #4C3159; }
+.modal-overlay { background: rgba(38,20,47,.57); }
+.modal-panel { position: relative; border-color: #E7DCEB; box-shadow: 0 32px 90px rgba(38,20,47,.29); }
+.modal-panel:before { content: ""; position: absolute; z-index: 2; top: 0; left: 18px; right: 18px; height: 3px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg,#B92F50,#D49A32,#2C8A81,#4C91B8,#8070B7,#CB73A1); pointer-events: none; }
+.modal-head { border-bottom-color: #EEE5EF; }
+.modal-head h2 { color: #392044; }
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus, .text-input:focus { border-color: #62AFA4; box-shadow: 0 0 0 4px rgba(44,138,129,.12); }
+.payment-option { border-color: #E8DFEB; background: linear-gradient(145deg,#FFF,#FCF9FD); }
+.payment-option:nth-child(2) { background: linear-gradient(145deg,#FFF,#F3FAF7); }
+.payment-option:nth-child(1):has(input:checked) { border-color: #C7AED2; color: #553062; background: #F6EFF8; }
+.payment-option:nth-child(2):has(input:checked) { border-color: #A8D4C9; color: #216A63; background: #ECF8F4; }
+.payment-option input { accent-color: #8070B7; }
+.payment-option:nth-child(2) input { accent-color: #2C8A81; }
+.address-chip { color: #5F5265; background: linear-gradient(100deg,#F2EDF7,#EDF7F3); }
+.notice { border: 1px solid #DDEBE7; color: #3E716A; background: linear-gradient(105deg,#EFF8F4,#F8F3FA); }
+.notice.warning { border-color: #F0DEB3; color: #775719; background: linear-gradient(105deg,#FFF5DB,#FFF9EF); }
+.google-button { border-color: #E2D8E6; color: #44334D; background: linear-gradient(110deg,#FFF,#FBF7FC); box-shadow: 0 5px 16px rgba(57,32,68,.045); }
+.google-button:hover { border-color: #BDA7C8; background: #F7F0F9; }
+.chat-messages { background: linear-gradient(150deg,#FBF7FC,#F2F8F5); }
+.chat-day { color: #695573; background: #F0E9F4; }
+.chat-bubble { color: #51445A; background: #FFF; box-shadow: 0 4px 13px rgba(57,32,68,.06); }
+.chat-bubble.mine { background: linear-gradient(135deg,#5B3270,#8A477B); }
+.chat-form { border-top-color: #E9E0EC; background: #FFFEFF; }
+.chat-form button { background: linear-gradient(135deg,#2C8A81,#236D67); }
+.cart-empty .cart-empty-icon { color: #76518A; background: linear-gradient(135deg,#F0EAF7,#E6F4EF); }
+.cart-coupon { border-color: #DCC8E7; background: linear-gradient(100deg,#F8F1FA,#FFF6E1); }
+.cart-coupon button { color: #5B3270; }
+.cart-line-controls button { border-color: #DCD2E1; color: #5B3270; background: #FBF7FC; }
+.bill-box { border-color: #EAE1EC; }
+.bill-line.total { color: #4A2857; }
+.footer { border-top-color: #E7DCEA; background: linear-gradient(180deg,#FFF 0%,#FBF6FB 52%,#FFFAF0 100%); }
+.footer-brand { color: #4B2D56; }
+.mobile-bottom-nav { border-top-color: #E6DAE9; background: rgba(255,255,255,.95); box-shadow: 0 -6px 22px rgba(57,32,68,.06); }
+.mobile-bottom-nav button.active { color: #5B3270; }
+.mobile-bottom-nav button.active svg { filter: drop-shadow(0 2px 5px rgba(91,50,112,.18)); }
+.toast { background: linear-gradient(120deg,#392044,#563066); box-shadow: 0 14px 34px rgba(57,32,68,.24); }
+.toast.error { background: linear-gradient(120deg,#A62647,#7E1E3B); }
+.toast.warning { color: #59400F; background: linear-gradient(120deg,#FFF1CC,#F5DDAA); }
+.brand-intro { background: radial-gradient(circle at 50% 30%,#FFF 0%,#FFF5E1 24%,#F9ECF7 58%,#E9F7F0 100%); }
+.brand-intro:before { border-color: rgba(128,112,183,.16); }
+.brand-intro:after { border-color: rgba(44,138,129,.17); }
+.brand-intro-card:before { border-color: rgba(212,154,50,.20); box-shadow: 0 0 0 34px rgba(185,47,80,.035),0 0 0 72px rgba(76,145,184,.025); }
+.intro-emblem-wrap:before { background: radial-gradient(circle,#F4DFB9 0%,rgba(203,115,161,.14) 42%,rgba(76,145,184,.08) 65%,transparent 76%); }
+.intro-orbit { border-color: rgba(185,47,80,.20); }
+.intro-orbit.orbit-two { border-color: rgba(44,138,129,.20); }
+.intro-kicker { color: #68437A; }
+.intro-kicker:before { background: linear-gradient(90deg,#D49A32,#B92F50,#8070B7); }
+.intro-copy h1 { color: #392044; }
+.intro-copy h1 span { color: #B92F50; }
+.intro-copy > p { color: #6D5C70; }
+.intro-journey { border-color: rgba(128,112,183,.18); color: #58465F; }
+.intro-journey i { color: #2C8A81; }
+.intro-progress { background: linear-gradient(90deg,#F4E7F2,#FFF0D4,#E3F2EC,#E6EFF9); }
+.intro-progress span { background: linear-gradient(90deg,#B92F50,#D49A32,#2C8A81,#4C91B8,#8070B7); }
+.intro-status-dot { background: #D49A32; box-shadow: 0 0 0 4px rgba(231,174,78,.18); }
+.review-form-note { color: #58465F; background: linear-gradient(100deg,#F5EDF7,#EFF8F4); }
+:where(button,a,input,textarea,select):focus-visible { outline: 3px solid rgba(76,145,184,.48); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .trust-strip { gap: 6px; padding: 8px; }
+  .trust-item { padding: 8px 6px; }
+  .stat-card { min-height: 101px; }
+  .partner-banner:after { right: -150px; bottom: -220px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-ring.ring-two { animation: none; }
+}
+
+</style>
 </head>
 <body>
   <div id="brand-intro" class="brand-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
@@ -1152,7 +1668,6 @@ body.intro-active { overflow: hidden; }
       <div class="intro-journey" aria-hidden="true"><span>Discover</span><i>✦</i><span>Choose</span><i>✦</i><span>Enjoy</span></div>
       <div class="intro-progress" aria-hidden="true"><span></span></div>
       <div class="intro-foot"><span class="intro-status-dot"></span><span>Preparing your experience</span></div>
-      <button type="button" class="intro-skip" data-intro-skip>Skip intro <span aria-hidden="true">→</span></button>
     </section>
   </div>
   <div id="app" aria-hidden="true" inert></div>
@@ -1172,7 +1687,10 @@ const FIREBASE_CONFIG = {
 
 // Razorpay Key ID is public. Keep the matching Key Secret on the server only.
 const LOCAL_KEY = "royal-swaad-cache-v2";
-const INTRO_KEY = "trs-intro-seen-v1";
+const ADMIN_EMAIL = "soorshyamvishwakarma37@gmail.com";
+const ADMIN_LOGIN_KEY = "trs-admin-login-pending";
+const PARTNER_JOIN_KEY = "trs-partner-join-pending";
+const INTRO_KEY = "trs-intro-seen-v2";
 const ORDER_STEPS = [
   { id: "confirmed", label: "Order confirmed", hint: "The kitchen has received your order" },
   { id: "preparing", label: "Being prepared", hint: "Freshly prepared just for you" },
@@ -1272,8 +1790,11 @@ const state = {
   search: "",
   appliedCode: "",
   adminTab: "overview",
+  partnerApplications: {},
+  partnerApplicationsUnsub: null,
   currentUser: null,
   role: "customer",
+  adminClaim: false,
   firebaseActive: false,
   firebaseReady: false,
   connectionError: false,
@@ -1311,7 +1832,10 @@ function activeOrder() {
   return state.orders.find((order) => order.id === state.activeOrderId) || null;
 }
 function getMenuItem(id) { return state.menu.find((item) => item.id === id); }
-function isAdmin() { return state.firebaseActive && state.role === "admin"; }
+function isAdmin() {
+  return state.firebaseActive && state.role === "admin" && state.adminClaim === true && state.currentUser?.emailVerified === true &&
+    String(state.currentUser.email || "").trim().toLowerCase() === ADMIN_EMAIL;
+}
 function isPartner() { return state.firebaseActive && (state.role === "deliveryPartner" || state.role === "partner"); }
 function statusIndex(status) {
   const index = ORDER_STEPS.findIndex((step) => step.id === status);
@@ -1348,7 +1872,8 @@ function initializeBrandIntro() {
   try { sessionStorage.setItem(INTRO_KEY, "1"); } catch {}
 
   document.body.classList.add("intro-active");
-  const skip = intro.querySelector("[data-intro-skip]");
+  intro.setAttribute("tabindex", "-1");
+  intro.focus({ preventScroll: true });
   let finished = false;
   let timer = 0;
   const finish = () => {
@@ -1361,16 +1886,13 @@ function initializeBrandIntro() {
     intro.setAttribute("aria-hidden", "true");
     window.setTimeout(() => intro.remove(), 500);
   };
-  skip?.addEventListener("click", finish);
-  skip?.focus({ preventScroll: true });
   intro.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       event.preventDefault();
       event.stopPropagation();
-      finish();
     } else if (event.key === "Tab") {
       event.preventDefault();
-      skip?.focus();
+      intro.focus({ preventScroll: true });
     }
   });
   const reducedMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -1553,11 +2075,11 @@ function renderFooter() {
 }
 
 function renderAdmin() {
-  if (!isAdmin()) return `<main class="container admin-wrap"><div class="empty-state"><strong>Admin access is restricted</strong><p>Sign in with an account that has the secure Firebase admin claim to manage Royal Swaad.</p><button class="btn btn-dark btn-sm" data-action="open-profile">Account settings</button></div></main>`;
+  if (!isAdmin()) return `<main class="container admin-wrap"><div class="empty-state"><strong>Admin access is restricted</strong><p>Admin tools require the verified Google account ${escapeHTML(ADMIN_EMAIL)} and its Firebase admin claim.</p><button class="btn btn-dark btn-sm" data-action="admin-login">Admin Login</button></div></main>`;
   const navItems = [
-    ["overview", "Overview", "grid"], ["orders", "Orders", "receipt"], ["menu", "Menu & pricing", "list"], ["discounts", "Discounts", "tag"], ["settings", "Settings", "settings"]
+    ["overview", "Overview", "grid"], ["orders", "Orders", "receipt"], ["menu", "Menu & pricing", "list"], ["partners", "Partner requests", "bike"], ["discounts", "Discounts", "tag"], ["settings", "Settings", "settings"]
   ];
-  const content = state.adminTab === "orders" ? renderAdminOrders() : state.adminTab === "menu" ? renderAdminMenu() : state.adminTab === "discounts" ? renderAdminDiscounts() : state.adminTab === "settings" ? renderAdminSettings() : renderAdminOverview();
+  const content = state.adminTab === "orders" ? renderAdminOrders() : state.adminTab === "menu" ? renderAdminMenu() : state.adminTab === "partners" ? renderAdminPartners() : state.adminTab === "discounts" ? renderAdminDiscounts() : state.adminTab === "settings" ? renderAdminSettings() : renderAdminOverview();
   return `<main class="container admin-wrap"><div class="admin-heading"><div><div class="kicker">Royal Swaad · operations</div><h1>Good day, ${escapeHTML(currentName().split(" ")[0] || "Admin")}.</h1><p>Manage your kitchen, deliveries and customer experience from one place.</p></div><div class="button-row"><span class="restaurant-switch">${state.settings.restaurantOpen ? "Taking orders" : "Currently closed"}<button class="toggle-switch ${state.settings.restaurantOpen ? "on" : ""}" data-action="toggle-open" aria-label="Toggle restaurant open"></button></span><button class="btn btn-primary btn-sm" data-action="add-menu-item">${icon("plus", 14)} Add a dish</button></div></div>
     <div class="admin-layout"><aside class="admin-sidebar"><div class="admin-side-label">Workspace</div>${navItems.map(([tab, label, iconName]) => `<button class="admin-tab ${state.adminTab === tab ? "active" : ""}" data-action="go-admin-tab" data-tab="${tab}">${icon(iconName, 15)}<span>${label}</span></button>`).join("")}<div class="admin-side-label" style="margin-top:10px">View</div><button class="admin-tab" data-action="go-customer">${icon("home", 15)}<span>Customer storefront</span></button></aside><section class="admin-main">${content}</section></div></main>${renderFooter()}`;
 }
@@ -1587,6 +2109,12 @@ function renderAdminOrders() {
   if (!orders.length) return `<section class="admin-panel"><div class="panel-top"><div><h2>Orders & dispatch</h2><p>Update kitchen progress and assign an order to a delivery partner.</p></div></div><div class="empty-state"><strong>No orders have arrived yet.</strong><p>Customer orders will appear here after the menu is published and ordering is enabled.</p><button class="btn btn-dark btn-sm" data-action="go-customer">Open storefront ${icon("arrow", 13)}</button></div></section>`;
   return `<section class="admin-panel"><div class="panel-top"><div><h2>Orders & dispatch</h2><p>${orders.length} saved order${orders.length === 1 ? "" : "s"} · update status or assign a partner.</p></div><span class="mode-pill"><i class="mode-dot"></i>Live order board</span></div><div class="admin-order-list">${orders.map((order) => `<article class="admin-order-card"><span><strong>${escapeHTML(order.id)} · ${escapeHTML(order.customerName || "Customer")}</strong><small>${new Date(order.createdAt || Date.now()).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} · ${order.paymentMethod === "online" ? `Online (${escapeHTML(order.paymentStatus || "pending")})` : "Cash on delivery"}</small><small>${escapeHTML((order.items || []).map((item) => `${item.qty}× ${item.name}`).join(", "))}</small></span><span><strong class="order-card-amount">${money(order.total)}</strong><small>${escapeHTML(order.address || "No address")}</small></span><span><select aria-label="Order status" data-change="order-status" data-id="${escapeHTML(order.id)}">${ORDER_STEPS.map((step) => `<option value="${step.id}" ${order.status === step.id ? "selected" : ""}>${escapeHTML(step.label)}</option>`).join("")}</select></span><span class="assign-wrap"><input type="text" value="${escapeHTML(order.partnerUid || "")}" placeholder="Partner UID" aria-label="Delivery partner UID" data-partner-input="${escapeHTML(order.id)}"><button class="btn btn-outline btn-sm" data-action="assign-partner" data-id="${escapeHTML(order.id)}">Assign</button></span></article>`).join("")}</div><div class="setting-callout">${icon("bike", 15)} Assign the delivery partner's Firebase UID. Only accounts with the delivery partner role can receive assigned deliveries.</div></section>`;
 }
+function renderAdminPartners() {
+  const applications = Object.entries(state.partnerApplications || {}).map(([uid, application]) => ({ uid, ...(application || {}) }))
+    .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+  const pending = applications.filter((application) => application.status === "pending").length;
+  return `<section class="admin-panel"><div class="panel-top"><div><h2>Delivery partner requests</h2><p>Review applications here. Approval securely grants the delivery role to that Google account.</p></div><span class="mode-pill"><i class="mode-dot"></i>${pending} pending</span></div>${applications.length ? `<div class="partner-application-list">${applications.map((application) => `<article class="partner-application-card"><div class="partner-application-head"><span><strong>${escapeHTML(application.name || "Applicant")}</strong><small>${escapeHTML(application.email || "Google account")}</small></span><span class="status-badge ${application.status === "approved" ? "" : "is-warm"}">${escapeHTML(application.status || "pending")}</span></div><div class="partner-application-meta"><span><small>Phone</small><strong>${escapeHTML(application.phone || "—")}</strong></span><span><small>Area</small><strong>${escapeHTML(application.area || "—")}</strong></span><span><small>Vehicle</small><strong>${escapeHTML(application.vehicle || "—")}</strong></span></div>${application.note ? `<p>${escapeHTML(application.note)}</p>` : ""}<small class="partner-application-date">Applied ${new Date(application.createdAt || Date.now()).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</small>${application.status === "pending" ? `<div class="partner-application-actions"><button class="btn btn-primary btn-sm" data-action="review-partner-application" data-id="${escapeHTML(application.uid)}" data-value="approve">Approve & enable delivery</button><button class="btn btn-outline btn-sm" data-action="review-partner-application" data-id="${escapeHTML(application.uid)}" data-value="decline">Decline</button></div>` : ""}</article>`).join("")}</div>` : `<div class="empty-state"><strong>No partner applications yet.</strong><p>New delivery partner applications will appear here after they sign in and submit the join form.</p></div>`}<div class="setting-callout">${icon("shield", 15)} Approval is handled by the server. Applicants cannot grant themselves delivery access.</div></section>`;
+}
 function renderAdminDiscounts() {
   return `<section class="admin-panel"><div class="panel-top"><div><h2>Offers & discounts</h2><p>Keep a simple offer live for customers and set its maximum value.</p></div><span class="mode-pill"><i class="mode-dot"></i>${state.settings.couponActive ? "Offer live" : "Offer paused"}</span></div><form data-form="discount-settings"><div class="form-grid"><div class="form-field"><label for="couponCode">Offer code</label><input id="couponCode" name="couponCode" value="${escapeHTML(state.settings.couponCode)}" maxlength="18" required></div><div class="form-field"><label for="couponPercent">Discount (%)</label><input id="couponPercent" name="couponPercent" type="number" min="0" max="80" value="${Number(state.settings.couponPercent)}" required></div><div class="form-field"><label for="couponMax">Maximum discount (₹)</label><input id="couponMax" name="couponMax" type="number" min="0" value="${Number(state.settings.couponMax)}" required></div><div class="form-field"><label for="couponActive">Offer status</label><select id="couponActive" name="couponActive"><option value="true" ${state.settings.couponActive ? "selected" : ""}>Active</option><option value="false" ${!state.settings.couponActive ? "selected" : ""}>Paused</option></select></div></div><div class="setting-callout">${icon("gift", 15)} Customers can apply this code in their cart. Discount is calculated on item subtotal and capped at the maximum discount.</div><div class="form-actions"><button class="btn btn-dark btn-sm" type="submit">Save offer</button></div></form></section>`;
 }
@@ -1613,7 +2141,7 @@ function renderDeliveryCard(order) {
   return `<article class="delivery-card"><div class="delivery-card-head"><span><strong class="delivery-id">${escapeHTML(order.id)} · ${escapeHTML(order.customerName || "Customer")}</strong><small class="delivery-time">${new Date(order.createdAt || Date.now()).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} · ${escapeHTML(ORDER_STEPS[index]?.label || "Confirmed")}</small></span><span class="status-badge ${order.status === "on_the_way" ? "is-warm" : ""}">${money(order.total)}</span></div><div class="delivery-route"><span class="delivery-route-line"><i class="route-dot"></i><i class="route-dot end"></i></span><span class="route-info"><span><strong>Pickup · Royal Swaad Kitchen</strong><small>${escapeHTML(state.settings.restaurantAddress || "Pickup location not configured")}</small></span><span><strong>Drop · ${escapeHTML(order.customerName || "Customer")}</strong><small>${escapeHTML(order.address || "Delivery address on order")}</small></span></span></div><div class="delivery-actions">${nextAction}<button class="btn btn-outline btn-sm" data-action="share-location">${icon("location", 13)} ${state.partnerOnline ? "Location sharing on" : "Share live location"}</button><button class="btn btn-outline btn-sm" data-action="chat" data-id="${escapeHTML(order.id)}">${icon("chat", 13)} Chat</button><button class="btn btn-outline btn-sm" data-action="call-partner" data-id="${escapeHTML(order.id)}">${icon("phone", 13)} Call</button></div></article>`;
 }
 function renderMobileNav() {
-  if (state.mode === "admin") return `<nav class="mobile-bottom-nav"><button data-action="go-admin-tab" data-tab="overview" class="${state.adminTab === "overview" ? "active" : ""}">${icon("grid", 16)}Overview</button><button data-action="go-admin-tab" data-tab="orders" class="${state.adminTab === "orders" ? "active" : ""}">${icon("receipt", 16)}Orders</button><button data-action="go-admin-tab" data-tab="menu" class="${state.adminTab === "menu" ? "active" : ""}">${icon("list", 16)}Menu</button><button data-action="go-admin-tab" data-tab="settings" class="${state.adminTab === "settings" ? "active" : ""}">${icon("settings", 16)}Settings</button></nav>`;
+  if (state.mode === "admin") return `<nav class="mobile-bottom-nav"><button data-action="go-admin-tab" data-tab="overview" class="${state.adminTab === "overview" ? "active" : ""}">${icon("grid", 16)}Overview</button><button data-action="go-admin-tab" data-tab="orders" class="${state.adminTab === "orders" ? "active" : ""}">${icon("receipt", 16)}Orders</button><button data-action="go-admin-tab" data-tab="partners" class="${state.adminTab === "partners" ? "active" : ""}">${icon("bike", 16)}Partners</button><button data-action="go-admin-tab" data-tab="menu" class="${state.adminTab === "menu" ? "active" : ""}">${icon("list", 16)}Menu</button><button data-action="go-admin-tab" data-tab="settings" class="${state.adminTab === "settings" ? "active" : ""}">${icon("settings", 16)}Settings</button></nav>`;
   if (state.mode === "partner") return `<nav class="mobile-bottom-nav"><button data-action="go-partner" class="active">${icon("bike", 16)}Deliveries</button><button data-action="go-customer">${icon("home", 16)}Customer</button><button data-action="open-profile">${icon("user", 16)}Account</button></nav>`;
   return `<nav class="mobile-bottom-nav"><button data-action="go-customer" class="${state.screen === "home" ? "active" : ""}">${icon("home", 16)}Home</button><button data-action="go-menu">${icon("list", 16)}Menu</button><button data-action="track-order" class="${state.screen === "tracking" ? "active" : ""}">${icon("bike", 16)}Track</button><button data-action="open-cart">${icon("bag", 16)}Bag${cartCount() ? ` · ${cartCount()}` : ""}</button></nav>`;
 }
@@ -1677,14 +2205,77 @@ function openCheckout() {
 
 function openProfile() {
   const signedIn = Boolean(state.currentUser);
+  const adminAction = isAdmin()
+    ? `<button class="profile-access-card" data-action="go-admin">${icon("shield", 17)}<span><strong>Admin dashboard</strong><small>Manage Royal Swaad</small></span>${icon("arrow", 13)}</button>`
+    : `<button class="profile-access-card" data-action="admin-login">${icon("shield", 17)}<span><strong>Admin Login</strong><small>Verified admin account + Firebase claim</small></span>${icon("arrow", 13)}</button>`;
+  const partnerAction = isPartner()
+    ? `<button class="profile-access-card" data-action="go-partner">${icon("bike", 17)}<span><strong>Delivery partner</strong><small>Open your delivery dashboard</small></span>${icon("arrow", 13)}</button>`
+    : `<button class="profile-access-card" data-action="partner-join">${icon("bike", 17)}<span><strong>Partner Join Us</strong><small>Apply to deliver with Royal Swaad</small></span>${icon("arrow", 13)}</button>`;
+  const accessLinks = `<div class="profile-access-grid">${adminAction}${partnerAction}</div><p class="profile-access-note">Admin access requires the verified ${escapeHTML(ADMIN_EMAIL)} account plus its Firebase admin claim. Delivery access is granted only after review.</p>`;
   if (signedIn) {
-    openOverlay(`<div class="modal-head"><div><div class="kicker">Royal Swaad account</div><h2>Welcome, ${escapeHTML(currentName().split(" ")[0])}.</h2><p>${escapeHTML(state.currentUser.email || "Google account")}</p></div><button class="modal-close" data-action="close-modal">${icon("close", 16)}</button></div><div class="modal-body"><div class="notice">${icon("shield", 14)} Signed in with Google · access: ${escapeHTML(state.role)}</div><div style="margin-top:15px"><button class="btn btn-outline btn-block" data-action="sign-out">${icon("logout", 14)} Sign out</button></div></div>`);
+    openOverlay(`<div class="modal-head"><div><div class="kicker">Royal Swaad account</div><h2>Welcome, ${escapeHTML(currentName().split(" ")[0])}.</h2><p>${escapeHTML(state.currentUser.email || "Google account")}</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><div class="notice">${icon("shield", 14)} Signed in with Google · access: ${escapeHTML(state.role)}</div>${accessLinks}<div style="margin-top:15px"><button class="btn btn-outline btn-block" data-action="sign-out">${icon("logout", 14)} Sign out</button></div></div>`);
     return;
   }
   const authButton = state.firebaseActive
     ? `<button class="google-button" data-action="google-signin"><span class="google-g">G</span> Continue with Google</button><p class="form-help" style="margin:9px 0 0;text-align:center">Secure Google sign-in. Your account is used for orders and delivery updates.</p>`
     : `<div class="notice warning">${icon("shield", 14)} Google sign-in is unavailable until Firebase is connected. Please try again later.</div>`;
-  openOverlay(`<div class="modal-head"><div><div class="kicker">Royal Swaad account</div><h2>Sign in to continue.</h2><p>Your account keeps orders and delivery updates together.</p></div><button class="modal-close" data-action="close-modal">${icon("close", 16)}</button></div><div class="modal-body"><div class="login-brand"><img class="login-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+VFJTIOKAlCBUaGUgUm95YWwgU3dhYWQ8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj5BIHdoaXRlIGNyb3duIGFuZCBUUlMgbW9ub2dyYW0gb24gYSByZWQgcm91bmRlZCBzcXVhcmUuPC9kZXNjPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIxMjQiIGhlaWdodD0iMTI0IiByeD0iMzUiIGZpbGw9IiNDNjI4M0QiLz4KICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDgiIGhlaWdodD0iMTA4IiByeD0iMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y3QzZDRCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cGF0aCBkPSJtMjkgMzkgMTUgMTIgMjAtMjQgMjAgMjQgMTUtMTItNyAzNkgzNmwtNy0zNloiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMzkgODJoNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y3QzZDRCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI2NCIgeT0iMTA2IiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iR2VvcmdpYSwgJ1RpbWVzIE5ldyBSb21hbicsIHNlcmlmIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VFJTPC90ZXh0Pgo8L3N2Zz4K" alt="TRS — The Royal Swaad"></div><p class="login-copy">Use your Google account to order, save order history and chat with your delivery partner.</p>${authButton}</div>`);
+  openOverlay(`<div class="modal-head"><div><div class="kicker">Royal Swaad account</div><h2>Welcome to TRS.</h2><p>Sign in to order, track deliveries, or apply to join the partner team.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><div class="login-brand"><img class="login-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+VFJTIOKAlCBUaGUgUm95YWwgU3dhYWQ8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj5BIHdoaXRlIGNyb3duIGFuZCBUUlMgbW9ub2dyYW0gb24gYSByZWQgcm91bmRlZCBzcXVhcmUuPC9kZXNjPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIxMjQiIGhlaWdodD0iMTI0IiByeD0iMzUiIGZpbGw9IiNDNjI4M0QiLz4KICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDgiIGhlaWdodD0iMTA4IiByeD0iMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y3QzZDRCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cGF0aCBkPSJtMjkgMzkgMTUgMTIgMjAtMjQgMjAgMjQgMTUtMTItNyAzNkgzNmwtNy0zNloiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMzkgODJoNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y3QzZDRCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI2NCIgeT0iMTA2IiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iR2VvcmdpYSwgJ1RpbWVzIE5ldyBSb21hbicsIHNlcmlmIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VFJTPC90ZXh0Pgo8L3N2Zz4K" alt="TRS — The Royal Swaad"></div>${authButton}${accessLinks}</div>`);
+}
+async function startAdminLogin() {
+  if (!state.firebaseActive || !fb) { toast("Admin sign-in is unavailable until Firebase is connected.", "error"); return; }
+  if (isAdmin()) { state.mode = "admin"; state.adminTab = "overview"; closeModal(); render(); return; }
+  try { sessionStorage.setItem(ADMIN_LOGIN_KEY, "1"); } catch {}
+  if (state.currentUser) {
+    try { await fb.signOut(fb.auth); }
+    catch (error) { toast(error.message || "Could not switch Google accounts.", "error"); return; }
+  }
+  openGoogleSignIn();
+}
+function openPartnerJoin() {
+  if (!state.firebaseActive) {
+    openOverlay(`<div class="modal-head"><div><div class="kicker">Partner Join Us</div><h2>Deliver with Royal Swaad.</h2><p>Partner applications open once the secure account service is connected.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><div class="notice warning">${icon("shield", 14)} Account service is unavailable. Please try again later.</div></div>`);
+    return;
+  }
+  if (!state.currentUser) {
+    try { sessionStorage.setItem(PARTNER_JOIN_KEY, "1"); } catch {}
+    openOverlay(`<div class="modal-head"><div><div class="kicker">Partner Join Us</div><h2>Deliver with Royal Swaad.</h2><p>Sign in first to send a partner application. Your delivery access will be enabled only after review.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><button class="google-button" data-action="google-signin"><span class="google-g">G</span> Sign in to apply</button></div>`);
+    return;
+  }
+  if (isPartner()) { closeModal(); state.mode = "partner"; state.screen = "home"; render(); toast("Your delivery partner access is already active."); return; }
+  openOverlay(`<div class="modal-head"><div><div class="kicker">Partner Join Us</div><h2>Deliver with Royal Swaad.</h2><p>Tell us a little about yourself. The admin team will review your request before access is enabled.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><form class="partner-application-form" data-form="partner-application"><div class="form-grid"><div class="form-field"><label for="partner-applicant-name">Your name</label><input id="partner-applicant-name" name="name" required minlength="2" maxlength="70" value="${escapeHTML(state.currentUser.displayName || "")}" autocomplete="name"></div><div class="form-field"><label for="partner-applicant-phone">Phone number</label><input id="partner-applicant-phone" name="phone" type="tel" required pattern="[0-9+() -]{8,18}" maxlength="18" placeholder="Reachable number" autocomplete="tel"></div><div class="form-field full"><label for="partner-applicant-area">City / preferred delivery area</label><input id="partner-applicant-area" name="area" required minlength="2" maxlength="140" placeholder="Your city and nearby areas"></div><div class="form-field full"><label for="partner-applicant-vehicle">Vehicle</label><select id="partner-applicant-vehicle" name="vehicle" required><option value="">Choose vehicle</option><option>Motorcycle / scooter</option><option>Bicycle</option><option>Car</option><option>Other</option></select></div><div class="form-field full"><label for="partner-applicant-note">Anything else? <small>Optional</small></label><textarea id="partner-applicant-note" name="note" maxlength="300" rows="3" placeholder="Availability or delivery experience"></textarea></div></div><div class="review-form-note">${icon("shield", 13)} Your contact details are visible to the authorized admin only. Applying does not automatically grant delivery access.</div><div class="form-actions"><button class="btn btn-outline btn-sm" type="button" data-action="close-modal">Cancel</button><button class="btn btn-primary btn-sm" type="submit">Send application ${icon("arrow", 13)}</button></div></form></div>`, { wide: true });
+}
+async function submitPartnerApplication(form, formData) {
+  if (!state.currentUser || !state.firebaseActive) { toast("Sign in with Google before applying.", "warning"); return; }
+  const application = {
+    name: String(formData.get("name") || "").trim(),
+    phone: String(formData.get("phone") || "").trim(),
+    area: String(formData.get("area") || "").trim(),
+    vehicle: String(formData.get("vehicle") || "").trim(),
+    note: String(formData.get("note") || "").trim()
+  };
+  const digits = application.phone.replace(/\D/g, "");
+  if (application.name.length < 2 || digits.length < 8 || digits.length > 15 || application.area.length < 2) {
+    toast("Enter a name, valid phone number and delivery area.", "warning"); return;
+  }
+  const submit = form.querySelector('button[type="submit"]');
+  if (submit) { submit.disabled = true; submit.textContent = "Sending application…"; }
+  try {
+    await authenticatedFetch("/api/partner/apply", application);
+    closeModal();
+    toast("Application sent. Royal Swaad will review it before enabling delivery access.");
+  } catch (error) {
+    if (submit) { submit.disabled = false; submit.innerHTML = `Send application ${icon("arrow", 13)}`; }
+    toast(error.message || "Could not send your application.", "error");
+  }
+}
+async function reviewPartnerApplication(uid, decision) {
+  if (!isAdmin()) { toast("Only the authorized admin can review partner applications.", "error"); return; }
+  try {
+    const result = await authenticatedFetch("/api/admin/partner-applications/review", { uid, decision });
+    state.partnerApplications = { ...state.partnerApplications, [uid]: result.application };
+    render();
+    toast(decision === "approve" ? "Partner approved. Ask them to sign out and back in to activate delivery access." : "Partner application declined.");
+  } catch (error) { toast(error.message || "Could not review the partner application.", "error"); }
 }
 
 function deliveredOrdersForDish(itemId) {
@@ -2178,6 +2769,9 @@ async function signOut() {
     try { await fb.signOut(fb.auth); }
     catch (error) { toast(error.message || "Sign out failed.", "error"); return; }
   }
+  detach(state.partnerApplicationsUnsub);
+  state.partnerApplicationsUnsub = null;
+  state.partnerApplications = {};
   state.currentUser = null;
   state.role = "customer";
   state.mode = "customer";
@@ -2242,6 +2836,14 @@ function loadAdminOrders() {
     persistLocal();
     render();
   }, (error) => handleFirebaseError("admin-orders-read", error));
+}
+function loadPartnerApplications() {
+  detach(state.partnerApplicationsUnsub);
+  if (!isAdmin()) { state.partnerApplications = {}; return; }
+  state.partnerApplicationsUnsub = fb.onValue(fb.ref(fb.db, "partnerApplications"), (snapshot) => {
+    state.partnerApplications = snapshot.val() || {};
+    if (state.mode === "admin" && state.adminTab === "partners") render();
+  }, (error) => handleFirebaseError("partner-applications-read", error));
 }
 function loadPartnerOrders(uid) {
   detach(state.partnerOrdersUnsub);
@@ -2337,26 +2939,49 @@ async function initializeFirebase() {
     fb.onAuthStateChanged(auth, async (user) => {
       state.currentUser = user || null;
       if (!user) {
+        detach(state.partnerApplicationsUnsub);
+        state.partnerApplicationsUnsub = null;
+        state.partnerApplications = {};
         state.role = "customer";
+        state.adminClaim = false;
         state.mode = "customer";
         state.firebaseReady = true;
         state.syncLabel = "Cloud connected";
         render();
         return;
       }
+      let claims = {};
       try {
         const token = await fb.getIdTokenResult(user);
-        const claims = token.claims || {};
-        state.role = claims.admin === true ? "admin" : claims.deliveryPartner === true ? "deliveryPartner" : "customer";
-      } catch { state.role = "customer"; }
+        claims = token.claims || {};
+      } catch {}
+      const normalizedEmail = String(user.email || "").trim().toLowerCase();
+      state.adminClaim = claims.admin === true;
+      const verifiedAdmin = normalizedEmail === ADMIN_EMAIL && user.emailVerified === true && state.adminClaim;
+      state.role = verifiedAdmin ? "admin" : claims.deliveryPartner === true ? "deliveryPartner" : "customer";
+      if (state.role !== "admin") {
+        detach(state.partnerApplicationsUnsub);
+        state.partnerApplicationsUnsub = null;
+        state.partnerApplications = {};
+      }
       state.mode = state.role === "admin" ? "admin" : state.role === "deliveryPartner" ? "partner" : "customer";
       state.screen = "home";
       state.firebaseReady = true;
       state.syncLabel = "Cloud connected";
       render();
-      if (state.role === "admin") loadAdminOrders();
+      if (state.role === "admin") { loadAdminOrders(); loadPartnerApplications(); }
       else if (state.role === "deliveryPartner") loadPartnerOrders(user.uid);
       else loadCustomerOrders(user.uid);
+      let adminLoginPending = false;
+      let partnerJoinPending = false;
+      try {
+        adminLoginPending = sessionStorage.getItem(ADMIN_LOGIN_KEY) === "1";
+        partnerJoinPending = sessionStorage.getItem(PARTNER_JOIN_KEY) === "1";
+        sessionStorage.removeItem(ADMIN_LOGIN_KEY);
+        sessionStorage.removeItem(PARTNER_JOIN_KEY);
+      } catch {}
+      if (adminLoginPending && state.role !== "admin") toast(`Admin access requires the verified ${ADMIN_EMAIL} account and its Firebase admin claim.`, "error");
+      if (partnerJoinPending) window.setTimeout(openPartnerJoin, 0);
     });
   } catch (error) {
     console.warn("Firebase SDK unavailable.", error);
@@ -2534,6 +3159,9 @@ function handleAction(action, button, clickEvent) {
     case "use-location": requestLocation(); break;
     case "open-profile": openProfile(); break;
     case "google-signin": openGoogleSignIn(); break;
+    case "admin-login": startAdminLogin(); break;
+    case "partner-join": openPartnerJoin(); break;
+    case "review-partner-application": reviewPartnerApplication(id, button.dataset.value || ""); break;
     case "sign-out": signOut(); break;
     case "add-menu-item": openMenuItemModal(); break;
     case "edit-menu-item": openMenuItemModal(getMenuItem(id)); break;
@@ -2613,6 +3241,7 @@ document.addEventListener("submit", async (event) => {
     }
     case "dish-review": await submitDishReview(form, data); break;
     case "restaurant-review": await submitRestaurantReview(form, data); break;
+    case "partner-application": await submitPartnerApplication(form, data); break;
   }
 });
 window.addEventListener("resize", () => { if (state.screen === "tracking") drawTrackingMap(); });
@@ -2622,8 +3251,9 @@ initializeBrandIntro();
 render();
 initializePaymentConfig();
 initializeFirebase();
+eFirebase();
 
-  </script>
+</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a635184b2bad3aec',t:'MTc5NjE1OTU5Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a635184b2bad3aec',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
