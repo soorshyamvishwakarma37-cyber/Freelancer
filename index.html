@@ -1,4 +1,4 @@
-<!-- Generated standalone TRS frontend; requires the configured Firebase/server services for live data. -->
+<!-- Generated standalone TRS frontend; live accounts, private KYC, orders and payments still require the configured Firebase/server services. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -1651,7 +1651,27 @@ body {
   .art-ring.ring-two { animation: none; }
 }
 
-</style>
+/* Private partner KYC workspace */
+.partner-application-form input[type="file"] { min-height: 44px; padding: 7px; border-color: #DDD3E5; color: #594A62; background: linear-gradient(110deg,#FBF7FC,#F4FAF7); cursor: pointer; }
+.partner-application-form input[type="file"]::file-selector-button { margin-right: 10px; padding: 7px 10px; border: 0; border-radius: 8px; color: #563366; background: #EEE7F4; font-size: 9px; font-weight: 800; cursor: pointer; }
+.kyc-privacy-notice { margin: 14px 0 10px; border-color: #E7D9EC; color: #5E4B68; background: linear-gradient(110deg,#F6EFF8,#FFF7E8 58%,#EDF8F3); }
+.kyc-consent { align-items: flex-start; margin: 12px 1px; line-height: 1.5; }
+.kyc-consent input { flex: 0 0 auto; margin-top: 1px; accent-color: #2C8A81; }
+.kyc-document-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; padding: 12px; border: 1px solid #E6DCEA; border-radius: 13px; background: linear-gradient(115deg,#FBF6FC,#F2F9F6); }
+.kyc-document-list .btn { min-height: 32px; font-size: 9px; }
+.kyc-document-list .btn:disabled { opacity: .5; cursor: not-allowed; }
+.kyc-preview-body { display: grid; place-items: center; min-height: 260px; background: linear-gradient(145deg,#F8F3FA,#F0F8F4 62%,#FFF6E5); }
+.kyc-preview-image { display: block; max-width: 100%; max-height: min(72vh,760px); object-fit: contain; border: 1px solid #E4DBE8; border-radius: 13px; background: white; box-shadow: 0 14px 36px rgba(57,32,68,.12); }
+.kyc-pdf-note { max-width: 390px; padding: 26px; border: 1px solid #E6DCEA; border-radius: 17px; color: #5A4564; background: rgba(255,255,255,.92); text-align: center; box-shadow: 0 12px 30px rgba(57,32,68,.08); }
+.kyc-pdf-note .trust-icon { margin: 0 auto 12px; color: #67438B; background: #F0EAF7; }
+.kyc-pdf-note strong { display: block; color: #392044; }
+.kyc-pdf-note p { margin: 8px 0 15px; color: #7A6C81; font-size: 10px; line-height: 1.55; }
+@media (max-width: 620px) {
+  .kyc-document-list { display: grid; grid-template-columns: 1fr 1fr; }
+  .kyc-document-list .btn { width: 100%; padding-inline: 7px; }
+}
+
+  </style>
 </head>
 <body>
   <div id="brand-intro" class="brand-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
@@ -1690,6 +1710,13 @@ const LOCAL_KEY = "royal-swaad-cache-v2";
 const ADMIN_EMAIL = "soorshyamvishwakarma37@gmail.com";
 const ADMIN_LOGIN_KEY = "trs-admin-login-pending";
 const PARTNER_JOIN_KEY = "trs-partner-join-pending";
+const PARTNER_KYC_DOCUMENTS = [
+  { id: "license", label: "Driving licence", accept: "image/jpeg,image/png,image/webp,application/pdf" },
+  { id: "vehicleRc", label: "Vehicle registration certificate", accept: "image/jpeg,image/png,image/webp,application/pdf" },
+  { id: "identityProof", label: "Government ID proof", accept: "image/jpeg,image/png,image/webp,application/pdf" },
+  { id: "selfie", label: "Clear selfie", accept: "image/jpeg,image/png,image/webp" }
+];
+const PARTNER_KYC_MAX_FILE_BYTES = 5 * 1024 * 1024;
 const INTRO_KEY = "trs-intro-seen-v2";
 const ORDER_STEPS = [
   { id: "confirmed", label: "Order confirmed", hint: "The kitchen has received your order" },
@@ -1792,6 +1819,10 @@ const state = {
   adminTab: "overview",
   partnerApplications: {},
   partnerApplicationsUnsub: null,
+  partnerApplicationStatus: "not_started",
+  partnerKycStatus: "not_started",
+  partnerKycApproved: false,
+  partnerKycPreviewUrls: [],
   currentUser: null,
   role: "customer",
   adminClaim: false,
@@ -1836,7 +1867,7 @@ function isAdmin() {
   return state.firebaseActive && state.role === "admin" && state.adminClaim === true && state.currentUser?.emailVerified === true &&
     String(state.currentUser.email || "").trim().toLowerCase() === ADMIN_EMAIL;
 }
-function isPartner() { return state.firebaseActive && (state.role === "deliveryPartner" || state.role === "partner"); }
+function isPartner() { return state.firebaseActive && (state.role === "deliveryPartner" || state.role === "partner") && state.partnerKycApproved === true; }
 function statusIndex(status) {
   const index = ORDER_STEPS.findIndex((step) => step.id === status);
   return index < 0 ? 0 : index;
@@ -2106,14 +2137,28 @@ function renderAdminMenu() {
 }
 function renderAdminOrders() {
   const orders = sortOrders(state.orders);
-  if (!orders.length) return `<section class="admin-panel"><div class="panel-top"><div><h2>Orders & dispatch</h2><p>Update kitchen progress and assign an order to a delivery partner.</p></div></div><div class="empty-state"><strong>No orders have arrived yet.</strong><p>Customer orders will appear here after the menu is published and ordering is enabled.</p><button class="btn btn-dark btn-sm" data-action="go-customer">Open storefront ${icon("arrow", 13)}</button></div></section>`;
-  return `<section class="admin-panel"><div class="panel-top"><div><h2>Orders & dispatch</h2><p>${orders.length} saved order${orders.length === 1 ? "" : "s"} · update status or assign a partner.</p></div><span class="mode-pill"><i class="mode-dot"></i>Live order board</span></div><div class="admin-order-list">${orders.map((order) => `<article class="admin-order-card"><span><strong>${escapeHTML(order.id)} · ${escapeHTML(order.customerName || "Customer")}</strong><small>${new Date(order.createdAt || Date.now()).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} · ${order.paymentMethod === "online" ? `Online (${escapeHTML(order.paymentStatus || "pending")})` : "Cash on delivery"}</small><small>${escapeHTML((order.items || []).map((item) => `${item.qty}× ${item.name}`).join(", "))}</small></span><span><strong class="order-card-amount">${money(order.total)}</strong><small>${escapeHTML(order.address || "No address")}</small></span><span><select aria-label="Order status" data-change="order-status" data-id="${escapeHTML(order.id)}">${ORDER_STEPS.map((step) => `<option value="${step.id}" ${order.status === step.id ? "selected" : ""}>${escapeHTML(step.label)}</option>`).join("")}</select></span><span class="assign-wrap"><input type="text" value="${escapeHTML(order.partnerUid || "")}" placeholder="Partner UID" aria-label="Delivery partner UID" data-partner-input="${escapeHTML(order.id)}"><button class="btn btn-outline btn-sm" data-action="assign-partner" data-id="${escapeHTML(order.id)}">Assign</button></span></article>`).join("")}</div><div class="setting-callout">${icon("bike", 15)} Assign the delivery partner's Firebase UID. Only accounts with the delivery partner role can receive assigned deliveries.</div></section>`;
+  const eligiblePartners = Object.entries(state.partnerApplications || {})
+    .filter(([, application]) => application?.status === "approved" && application?.kycStatus === "approved")
+    .map(([uid, application]) => ({ uid, name: application.name || "Delivery partner", email: application.email || "" }));
+  if (!orders.length) return `<section class="admin-panel"><div class="panel-top"><div><h2>Orders & dispatch</h2><p>Update kitchen progress and assign a KYC-approved delivery partner.</p></div></div><div class="empty-state"><strong>No orders have arrived yet.</strong><p>Customer orders will appear here after the menu is published and ordering is enabled.</p><button class="btn btn-dark btn-sm" data-action="go-customer">Open storefront ${icon("arrow", 13)}</button></div></section>`;
+  return `<section class="admin-panel"><div class="panel-top"><div><h2>Orders & dispatch</h2><p>${orders.length} saved order${orders.length === 1 ? "" : "s"} · update status or assign a verified partner.</p></div><span class="mode-pill"><i class="mode-dot"></i>Live order board</span></div><div class="admin-order-list">${orders.map((order) => {
+    const partnerOptions = eligiblePartners.map((partner) => `<option value="${escapeHTML(partner.uid)}" ${order.partnerUid === partner.uid ? "selected" : ""}>${escapeHTML(partner.name)}${partner.email ? ` · ${escapeHTML(partner.email)}` : ""}</option>`).join("");
+    return `<article class="admin-order-card"><span><strong>${escapeHTML(order.id)} · ${escapeHTML(order.customerName || "Customer")}</strong><small>${new Date(order.createdAt || Date.now()).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} · ${order.paymentMethod === "online" ? `Online (${escapeHTML(order.paymentStatus || "pending")})` : "Cash on delivery"}</small><small>${escapeHTML((order.items || []).map((item) => `${item.qty}× ${item.name}`).join(", "))}</small></span><span><strong class="order-card-amount">${money(order.total)}</strong><small>${escapeHTML(order.address || "No address")}</small></span><span><select aria-label="Order status" data-change="order-status" data-id="${escapeHTML(order.id)}">${ORDER_STEPS.map((step) => `<option value="${step.id}" ${order.status === step.id ? "selected" : ""}>${escapeHTML(step.label)}</option>`).join("")}</select></span><span class="assign-wrap"><select aria-label="KYC-approved delivery partner" data-partner-input="${escapeHTML(order.id)}"><option value="">${eligiblePartners.length ? "Choose approved partner" : "No KYC-approved partners"}</option>${partnerOptions}</select><button class="btn btn-outline btn-sm" data-action="assign-partner" data-id="${escapeHTML(order.id)}" ${eligiblePartners.length ? "" : "disabled"}>Assign</button></span></article>`;
+  }).join("")}</div><div class="setting-callout">${icon("bike", 15)} Only KYC-approved applications appear in this assignment list. The server verifies Google identity, verified email and active delivery claim again before dispatch.</div></section>`;
 }
 function renderAdminPartners() {
-  const applications = Object.entries(state.partnerApplications || {}).map(([uid, application]) => ({ uid, ...(application || {}) }))
+  const applications = Object.entries(state.partnerApplications || {}).map(([uid, application]) => ({ ...(application || {}), uid }))
     .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
   const pending = applications.filter((application) => application.status === "pending").length;
-  return `<section class="admin-panel"><div class="panel-top"><div><h2>Delivery partner requests</h2><p>Review applications here. Approval securely grants the delivery role to that Google account.</p></div><span class="mode-pill"><i class="mode-dot"></i>${pending} pending</span></div>${applications.length ? `<div class="partner-application-list">${applications.map((application) => `<article class="partner-application-card"><div class="partner-application-head"><span><strong>${escapeHTML(application.name || "Applicant")}</strong><small>${escapeHTML(application.email || "Google account")}</small></span><span class="status-badge ${application.status === "approved" ? "" : "is-warm"}">${escapeHTML(application.status || "pending")}</span></div><div class="partner-application-meta"><span><small>Phone</small><strong>${escapeHTML(application.phone || "—")}</strong></span><span><small>Area</small><strong>${escapeHTML(application.area || "—")}</strong></span><span><small>Vehicle</small><strong>${escapeHTML(application.vehicle || "—")}</strong></span></div>${application.note ? `<p>${escapeHTML(application.note)}</p>` : ""}<small class="partner-application-date">Applied ${new Date(application.createdAt || Date.now()).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</small>${application.status === "pending" ? `<div class="partner-application-actions"><button class="btn btn-primary btn-sm" data-action="review-partner-application" data-id="${escapeHTML(application.uid)}" data-value="approve">Approve & enable delivery</button><button class="btn btn-outline btn-sm" data-action="review-partner-application" data-id="${escapeHTML(application.uid)}" data-value="decline">Decline</button></div>` : ""}</article>`).join("")}</div>` : `<div class="empty-state"><strong>No partner applications yet.</strong><p>New delivery partner applications will appear here after they sign in and submit the join form.</p></div>`}<div class="setting-callout">${icon("shield", 15)} Approval is handled by the server. Applicants cannot grant themselves delivery access.</div></section>`;
+  const cards = applications.map((application) => {
+    const docs = application.documents || {};
+    const complete = PARTNER_KYC_DOCUMENTS.every((document) => typeof docs[document.id]?.path === "string" && docs[document.id].path);
+    const documentButtons = PARTNER_KYC_DOCUMENTS.map((document) => `<button class="btn btn-outline btn-sm" data-action="view-kyc-document" data-id="${escapeHTML(application.uid || "")}" data-value="${document.id}" ${docs[document.id]?.path ? "" : "disabled"}>${icon("shield", 12)} ${escapeHTML(document.label)}${docs[document.id]?.path ? "" : " · missing"}</button>`).join("");
+    const canApprove = application.status === "pending" && application.kycStatus === "submitted" && complete;
+    const statusLabel = application.kycStatus === "submitted" ? "KYC review" : application.kycStatus || application.status || "pending";
+    return `<article class="partner-application-card"><div class="partner-application-head"><span><strong>${escapeHTML(application.name || "Applicant")}</strong><small>${escapeHTML(application.email || "Google account")}</small></span><span class="status-badge ${application.status === "approved" ? "" : "is-warm"}">${escapeHTML(statusLabel)}</span></div><div class="partner-application-meta"><span><small>Phone</small><strong>${escapeHTML(application.phone || "—")}</strong></span><span><small>Area</small><strong>${escapeHTML(application.area || "—")}</strong></span><span><small>Vehicle</small><strong>${escapeHTML(application.vehicle || "—")}</strong></span><span><small>Govt ID type</small><strong>${escapeHTML(application.identityType || "—")}</strong></span></div>${application.note ? `<p>${escapeHTML(application.note)}</p>` : ""}<div class="kyc-document-list">${documentButtons}</div><small class="partner-application-date">Submitted ${new Date(application.kycSubmittedAt || application.createdAt || Date.now()).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}${application.reviewedAt ? ` · reviewed ${new Date(application.reviewedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}` : ""}</small>${application.status === "pending" ? `<div class="partner-application-actions">${canApprove ? `<button class="btn btn-primary btn-sm" data-action="review-partner-application" data-id="${escapeHTML(application.uid || "")}" data-value="approve">Approve KYC & enable DLP</button>` : `<span class="review-eligibility">${icon("shield", 13)} Review all required documents before approval.</span>`}<button class="btn btn-outline btn-sm" data-action="review-partner-application" data-id="${escapeHTML(application.uid || "")}" data-value="decline">Decline</button></div>` : ""}</article>`;
+  }).join("");
+  return `<section class="admin-panel"><div class="panel-top"><div><h2>Delivery partner KYC</h2><p>Review each private document before activating a delivery account.</p></div><span class="mode-pill"><i class="mode-dot"></i>${pending} awaiting KYC review</span></div>${applications.length ? `<div class="partner-application-list">${cards}</div>` : `<div class="empty-state"><strong>No partner applications yet.</strong><p>Partner KYC submissions will appear here after Google sign-in and secure document upload.</p></div>`}<div class="setting-callout">${icon("shield", 15)} Only the verified admin claim can open the private document viewer. KYC files are streamed through the server; no public file URLs are stored.</div></section>`;
 }
 function renderAdminDiscounts() {
   return `<section class="admin-panel"><div class="panel-top"><div><h2>Offers & discounts</h2><p>Keep a simple offer live for customers and set its maximum value.</p></div><span class="mode-pill"><i class="mode-dot"></i>${state.settings.couponActive ? "Offer live" : "Offer paused"}</span></div><form data-form="discount-settings"><div class="form-grid"><div class="form-field"><label for="couponCode">Offer code</label><input id="couponCode" name="couponCode" value="${escapeHTML(state.settings.couponCode)}" maxlength="18" required></div><div class="form-field"><label for="couponPercent">Discount (%)</label><input id="couponPercent" name="couponPercent" type="number" min="0" max="80" value="${Number(state.settings.couponPercent)}" required></div><div class="form-field"><label for="couponMax">Maximum discount (₹)</label><input id="couponMax" name="couponMax" type="number" min="0" value="${Number(state.settings.couponMax)}" required></div><div class="form-field"><label for="couponActive">Offer status</label><select id="couponActive" name="couponActive"><option value="true" ${state.settings.couponActive ? "selected" : ""}>Active</option><option value="false" ${!state.settings.couponActive ? "selected" : ""}>Paused</option></select></div></div><div class="setting-callout">${icon("gift", 15)} Customers can apply this code in their cart. Discount is calculated on item subtotal and capped at the maximum discount.</div><div class="form-actions"><button class="btn btn-dark btn-sm" type="submit">Save offer</button></div></form></section>`;
@@ -2173,11 +2218,17 @@ function openCart() {
   const body = count ? `<div class="modal-body"><div class="cart-items">${renderCartLines()}</div><div class="cart-coupon"><input id="cart-coupon-code" placeholder="Have a royal offer code?" value="${escapeHTML(state.appliedCode)}"><button data-action="apply-coupon">APPLY</button></div>${renderBillLines()}<p class="cart-footnote">${calculateBill().subtotal < Number(state.settings.minOrder) ? `Minimum order is ${money(state.settings.minOrder)}.` : "Freshly made and packed with care."} ${calculateBill().subtotal < Number(state.settings.freeDeliveryOver) ? `Add ${money(Number(state.settings.freeDeliveryOver) - calculateBill().subtotal)} more for free delivery.` : "You have unlocked free delivery."}</p><button class="btn btn-dark btn-block" data-action="checkout" ${calculateBill().subtotal < Number(state.settings.minOrder) ? "disabled style=\"opacity:.55;cursor:not-allowed\"" : ""}>Continue to checkout ${icon("arrow", 14)}</button></div>` : `<div class="cart-empty"><span class="cart-empty-icon">${icon("bag", 23)}</span><h3>Your bag is waiting.</h3><p>Choose something made with love from our kitchen.</p><button class="btn btn-dark btn-sm" data-action="close-modal">Explore the menu ${icon("arrow", 13)}</button></div>`;
   openOverlay(`<div class="modal-head"><div><div class="kicker">Your order</div><h2>Your Royal Bag <span style="font-family:Inter,sans-serif;font-size:12px;color:#879087">(${count})</span></h2><p>Freshly prepared, just the way you like it.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div>${body}`, { drawer: true });
 }
+function releasePartnerKycPreviewUrls() {
+  for (const url of state.partnerKycPreviewUrls || []) URL.revokeObjectURL(url);
+  state.partnerKycPreviewUrls = [];
+}
 function openOverlay(content, options = {}) {
+  releasePartnerKycPreviewUrls();
   const root = document.getElementById("modal-root");
   root.innerHTML = `<div class="modal-overlay ${options.drawer ? "drawer-overlay" : ""}" data-action="modal-backdrop"><section class="modal-panel ${options.drawer ? "drawer-panel" : ""} ${options.wide ? "wide" : ""} ${options.chat ? "chat-modal" : ""}" role="dialog" aria-modal="true">${content}</section></div>`;
 }
 function closeModal() {
+  releasePartnerKycPreviewUrls();
   document.getElementById("modal-root").innerHTML = "";
   if (state.chatUnsub) { state.chatUnsub(); state.chatUnsub = null; }
   state.currentChatId = "";
@@ -2211,7 +2262,7 @@ function openProfile() {
   const partnerAction = isPartner()
     ? `<button class="profile-access-card" data-action="go-partner">${icon("bike", 17)}<span><strong>Delivery partner</strong><small>Open your delivery dashboard</small></span>${icon("arrow", 13)}</button>`
     : `<button class="profile-access-card" data-action="partner-join">${icon("bike", 17)}<span><strong>Partner Join Us</strong><small>Apply to deliver with Royal Swaad</small></span>${icon("arrow", 13)}</button>`;
-  const accessLinks = `<div class="profile-access-grid">${adminAction}${partnerAction}</div><p class="profile-access-note">Admin access requires the verified ${escapeHTML(ADMIN_EMAIL)} account plus its Firebase admin claim. Delivery access is granted only after review.</p>`;
+  const accessLinks = `<div class="profile-access-grid">${adminAction}${partnerAction}</div><p class="profile-access-note">Admin access requires the verified ${escapeHTML(ADMIN_EMAIL)} account plus its Firebase admin claim. Delivery panel opens after KYC verification and admin approval.</p>`;
   if (signedIn) {
     openOverlay(`<div class="modal-head"><div><div class="kicker">Royal Swaad account</div><h2>Welcome, ${escapeHTML(currentName().split(" ")[0])}.</h2><p>${escapeHTML(state.currentUser.email || "Google account")}</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><div class="notice">${icon("shield", 14)} Signed in with Google · access: ${escapeHTML(state.role)}</div>${accessLinks}<div style="margin-top:15px"><button class="btn btn-outline btn-block" data-action="sign-out">${icon("logout", 14)} Sign out</button></div></div>`);
     return;
@@ -2231,41 +2282,172 @@ async function startAdminLogin() {
   }
   openGoogleSignIn();
 }
-function openPartnerJoin() {
+async function openPartnerJoin() {
   if (!state.firebaseActive) {
     openOverlay(`<div class="modal-head"><div><div class="kicker">Partner Join Us</div><h2>Deliver with Royal Swaad.</h2><p>Partner applications open once the secure account service is connected.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><div class="notice warning">${icon("shield", 14)} Account service is unavailable. Please try again later.</div></div>`);
     return;
   }
   if (!state.currentUser) {
     try { sessionStorage.setItem(PARTNER_JOIN_KEY, "1"); } catch {}
-    openOverlay(`<div class="modal-head"><div><div class="kicker">Partner Join Us</div><h2>Deliver with Royal Swaad.</h2><p>Sign in first to send a partner application. Your delivery access will be enabled only after review.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><button class="google-button" data-action="google-signin"><span class="google-g">G</span> Sign in to apply</button></div>`);
+    openOverlay(`<div class="modal-head"><div><div class="kicker">Partner Join Us</div><h2>Deliver with Royal Swaad.</h2><p>Sign in first to complete partner KYC. The delivery panel opens only after admin verification.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><button class="google-button" data-action="google-signin"><span class="google-g">G</span> Sign in with Google</button></div>`);
     return;
   }
-  if (isPartner()) { closeModal(); state.mode = "partner"; state.screen = "home"; render(); toast("Your delivery partner access is already active."); return; }
-  openOverlay(`<div class="modal-head"><div><div class="kicker">Partner Join Us</div><h2>Deliver with Royal Swaad.</h2><p>Tell us a little about yourself. The admin team will review your request before access is enabled.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><form class="partner-application-form" data-form="partner-application"><div class="form-grid"><div class="form-field"><label for="partner-applicant-name">Your name</label><input id="partner-applicant-name" name="name" required minlength="2" maxlength="70" value="${escapeHTML(state.currentUser.displayName || "")}" autocomplete="name"></div><div class="form-field"><label for="partner-applicant-phone">Phone number</label><input id="partner-applicant-phone" name="phone" type="tel" required pattern="[0-9+() -]{8,18}" maxlength="18" placeholder="Reachable number" autocomplete="tel"></div><div class="form-field full"><label for="partner-applicant-area">City / preferred delivery area</label><input id="partner-applicant-area" name="area" required minlength="2" maxlength="140" placeholder="Your city and nearby areas"></div><div class="form-field full"><label for="partner-applicant-vehicle">Vehicle</label><select id="partner-applicant-vehicle" name="vehicle" required><option value="">Choose vehicle</option><option>Motorcycle / scooter</option><option>Bicycle</option><option>Car</option><option>Other</option></select></div><div class="form-field full"><label for="partner-applicant-note">Anything else? <small>Optional</small></label><textarea id="partner-applicant-note" name="note" maxlength="300" rows="3" placeholder="Availability or delivery experience"></textarea></div></div><div class="review-form-note">${icon("shield", 13)} Your contact details are visible to the authorized admin only. Applying does not automatically grant delivery access.</div><div class="form-actions"><button class="btn btn-outline btn-sm" type="button" data-action="close-modal">Cancel</button><button class="btn btn-primary btn-sm" type="submit">Send application ${icon("arrow", 13)}</button></div></form></div>`, { wide: true });
+  let accountClaims = {};
+  try { accountClaims = (await fb.getIdTokenResult(state.currentUser)).claims || {}; } catch {}
+  if (accountClaims.firebase?.sign_in_provider !== "google.com") {
+    openOverlay(`<div class="modal-head"><div><div class="kicker">Google account required</div><h2>Continue with Google.</h2><p>Partner onboarding accepts Google accounts only. Your current session has not been changed.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><button class="google-button" data-action="google-signin"><span class="google-g">G</span> Continue with Google</button></div>`);
+    return;
+  }
+  if (isAdmin()) {
+    closeModal(); state.mode = "admin"; state.adminTab = "overview"; state.screen = "home"; render();
+    toast("Your admin account opens the Royal Swaad dashboard.");
+    return;
+  }
+  if (isPartner()) {
+    closeModal(); state.mode = "partner"; state.screen = "home"; render();
+    toast("Your delivery partner access is active.");
+    return;
+  }
+
+  const requesterUid = state.currentUser.uid;
+  let status;
+  try {
+    status = await authenticatedFetch("/api/partner/status", {});
+    if (state.currentUser?.uid !== requesterUid) return;
+  } catch (error) {
+    if (state.currentUser?.uid !== requesterUid) return;
+    openOverlay(`<div class="modal-head"><div><div class="kicker">Secure partner onboarding</div><h2>KYC service unavailable</h2><p>Your documents have not been submitted.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><div class="notice warning">${icon("shield", 14)} ${escapeHTML(error.message || "The server could not verify your partner application status.")}</div><p class="form-help">Please try again when the secure Firebase Admin service is configured.</p></div>`);
+    return;
+  }
+  state.partnerApplicationStatus = status.status || "not_started";
+  state.partnerKycStatus = status.kycStatus || "not_started";
+  state.partnerKycApproved = status.active === true;
+  if (status.active === true) {
+    state.role = "deliveryPartner";
+    state.partnerKycApproved = true;
+    closeModal(); state.mode = "partner"; state.screen = "home"; render();
+    loadPartnerOrders(state.currentUser.uid);
+    return;
+  }
+  if (status.status === "pending" && status.kycStatus === "submitted") {
+    openOverlay(`<div class="modal-head"><div><div class="kicker">KYC submitted</div><h2>Your documents are in review.</h2><p>Royal Swaad will check your profile and documents before enabling delivery access.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><div class="notice">${icon("shield", 14)} Delivery actions and the DLP panel stay locked until approval. After approval, sign out and sign in with Google again.</div><div class="form-actions"><button class="btn btn-outline btn-sm" data-action="close-modal">Close</button><button class="btn btn-dark btn-sm" data-action="sign-out">Sign out</button></div></div>`);
+    return;
+  }
+  if (status.status === "approved" && status.kycStatus === "approved" && status.active !== true) {
+    openOverlay(`<div class="modal-head"><div><div class="kicker">KYC approved</div><h2>Refresh your sign-in.</h2><p>Your KYC is approved. Sign out and back in with the same Google account to refresh delivery access.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><div class="notice">${icon("check", 14)} Once the secure delivery claim is present, the DLP panel opens automatically after sign-in.</div><button class="btn btn-dark btn-block" data-action="sign-out">Sign out</button></div>`);
+    return;
+  }
+
+  const identityTypes = [
+    ["passport", "Passport"], ["voter-id", "Voter ID"], ["pan", "PAN card"],
+    ["aadhaar-masked", "Masked Aadhaar only"], ["other-government-id", "Other government ID"]
+  ];
+  const fileFields = PARTNER_KYC_DOCUMENTS.map((document) => `<div class="form-field ${document.id === "selfie" ? "" : "full"}"><label for="partner-kyc-${document.id}">${document.label}</label><input id="partner-kyc-${document.id}" name="${document.id}" type="file" accept="${document.accept}" required><small class="form-help">Clear image or PDF (selfie: image only), maximum 5 MB.</small></div>`).join("");
+  const priorMessage = status.status === "declined"
+    ? `<div class="notice warning">${icon("shield", 14)} Your last KYC application was declined. You can submit a corrected application and documents.</div>`
+    : status.status === "needs_kyc"
+      ? `<div class="notice warning">${icon("shield", 14)} Complete KYC documents are required before any delivery role can open the partner panel.</div>`
+      : "";
+  openOverlay(`<div class="modal-head"><div><div class="kicker">Partner Join Us · secure KYC</div><h2>Complete your verification.</h2><p>Submit your profile and required proofs. Admin approval is required before the DLP panel opens.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body"><form class="partner-application-form" data-form="partner-application">${priorMessage}<div class="form-grid"><div class="form-field"><label for="partner-applicant-name">Full name</label><input id="partner-applicant-name" name="name" required minlength="2" maxlength="70" value="${escapeHTML(state.currentUser.displayName || "")}" autocomplete="name"></div><div class="form-field"><label for="partner-applicant-phone">Phone number</label><input id="partner-applicant-phone" name="phone" type="tel" required pattern="[0-9+() -]{8,18}" maxlength="18" placeholder="Reachable number" autocomplete="tel"></div><div class="form-field full"><label for="partner-applicant-area">City / preferred delivery area</label><input id="partner-applicant-area" name="area" required minlength="2" maxlength="140" placeholder="Your city and nearby areas"></div><div class="form-field"><label for="partner-applicant-vehicle">Vehicle</label><select id="partner-applicant-vehicle" name="vehicle" required><option value="">Choose vehicle</option><option>Motorcycle / scooter</option><option>Bicycle</option><option>Car</option><option>Other</option></select></div><div class="form-field"><label for="partner-identity-type">Government ID type</label><select id="partner-identity-type" name="identityType" required><option value="">Choose ID type</option>${identityTypes.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}</select></div>${fileFields}<div class="form-field full"><label for="partner-applicant-note">Availability / experience <small>Optional</small></label><textarea id="partner-applicant-note" name="note" maxlength="300" rows="3" placeholder="When and where you can deliver"></textarea></div></div><div class="notice kyc-privacy-notice">${icon("shield", 14)} Documents are private, never published as public links, and used only for partner verification. They remain stored until manually deleted; no automatic purge is configured yet. Do not upload unmasked Aadhaar or share an OTP; if using Aadhaar, mask all but the last four digits.</div><label class="check-row kyc-consent"><input type="checkbox" name="kycConsent" required> I consent to Royal Swaad securely reviewing these documents for delivery-partner onboarding.</label><div class="review-form-note">${icon("check", 13)} Required: driving licence, vehicle RC, government ID proof and a clear selfie. Admin approval is required; submitting KYC does not grant delivery access.</div><div class="form-actions"><button class="btn btn-outline btn-sm" type="button" data-action="close-modal">Cancel</button><button class="btn btn-primary btn-sm" type="submit">Upload KYC & submit ${icon("arrow", 13)}</button></div></form></div>`, { wide: true });
 }
 async function submitPartnerApplication(form, formData) {
-  if (!state.currentUser || !state.firebaseActive) { toast("Sign in with Google before applying.", "warning"); return; }
+  if (!state.currentUser || !state.firebaseActive || !fb) { toast("Sign in with Google before applying.", "warning"); return; }
   const application = {
     name: String(formData.get("name") || "").trim(),
     phone: String(formData.get("phone") || "").trim(),
     area: String(formData.get("area") || "").trim(),
     vehicle: String(formData.get("vehicle") || "").trim(),
+    identityType: String(formData.get("identityType") || "").trim(),
     note: String(formData.get("note") || "").trim()
   };
   const digits = application.phone.replace(/\D/g, "");
-  if (application.name.length < 2 || digits.length < 8 || digits.length > 15 || application.area.length < 2) {
-    toast("Enter a name, valid phone number and delivery area.", "warning"); return;
+  const allowedIdentityTypes = ["passport", "voter-id", "pan", "aadhaar-masked", "other-government-id"];
+  const consent = formData.get("kycConsent") === "on";
+  if (application.name.length < 2 || digits.length < 8 || digits.length > 15 || application.area.length < 2 || !allowedIdentityTypes.includes(application.identityType)) {
+    toast("Enter a valid name, phone, delivery area and government ID type.", "warning"); return;
+  }
+  if (!consent) { toast("Please confirm consent for private KYC review.", "warning"); return; }
+
+  const files = Object.fromEntries(PARTNER_KYC_DOCUMENTS.map((document) => [document.id, formData.get(document.id)]));
+  const acceptedTypes = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+  for (const document of PARTNER_KYC_DOCUMENTS) {
+    const file = files[document.id];
+    if (!(file instanceof File) || file.size <= 0 || file.size > PARTNER_KYC_MAX_FILE_BYTES) {
+      toast(`Choose a non-empty ${document.label.toLowerCase()} file of 5 MB or less.`, "warning"); return;
+    }
+    if (!acceptedTypes.includes(file.type) || (document.id === "selfie" && !file.type.startsWith("image/"))) {
+      toast(`${document.label} must be a JPG, PNG, WebP${document.id === "selfie" ? " image" : " or PDF"}.`, "warning"); return;
+    }
   }
   const submit = form.querySelector('button[type="submit"]');
-  if (submit) { submit.disabled = true; submit.textContent = "Sending application…"; }
+  if (submit) { submit.disabled = true; submit.textContent = "Preparing secure upload…"; }
+  const submissionId = (globalThis.crypto?.randomUUID?.() || `kyc-${Date.now()}-${Math.random().toString(36).slice(2)}`).replace(/[^A-Za-z0-9_-]/g, "");
+  const documents = {};
+  let applicationRequestStarted = false;
   try {
-    await authenticatedFetch("/api/partner/apply", application);
+    for (let index = 0; index < PARTNER_KYC_DOCUMENTS.length; index++) {
+      const document = PARTNER_KYC_DOCUMENTS[index];
+      const file = files[document.id];
+      const storagePath = `partner-kyc/${state.currentUser.uid}/${submissionId}/${document.id}`;
+      if (submit) submit.textContent = `Uploading private documents ${index + 1}/${PARTNER_KYC_DOCUMENTS.length}…`;
+      await fb.uploadBytes(fb.storageRef(fb.storage, storagePath), file, {
+        contentType: file.type,
+        customMetadata: { ownerUid: state.currentUser.uid, documentType: document.id, submissionId }
+      });
+      documents[document.id] = storagePath;
+    }
+    applicationRequestStarted = true;
+    await authenticatedFetch("/api/partner/apply", { ...application, consent: true, submissionId, documents });
+    state.partnerApplicationStatus = "pending";
+    state.partnerKycStatus = "submitted";
+    state.partnerKycApproved = false;
     closeModal();
-    toast("Application sent. Royal Swaad will review it before enabling delivery access.");
+    toast("KYC submitted securely. Your delivery panel will open after admin approval and sign-in refresh.");
   } catch (error) {
-    if (submit) { submit.disabled = false; submit.innerHTML = `Send application ${icon("arrow", 13)}`; }
-    toast(error.message || "Could not send your application.", "error");
+    let cleanupUploads = !applicationRequestStarted || (error.status >= 400 && error.status < 500);
+    if (applicationRequestStarted && (!error.status || error.status >= 500)) {
+      try {
+        const savedStatus = await authenticatedFetch("/api/partner/status", {});
+        cleanupUploads = !(savedStatus.status === "pending" && savedStatus.kycStatus === "submitted");
+      } catch {}
+    }
+    let draftCleaned = !cleanupUploads;
+    if (cleanupUploads) {
+      try {
+        await authenticatedFetch("/api/partner/cleanup-kyc", { submissionId });
+        draftCleaned = true;
+      } catch { draftCleaned = false; }
+    }
+    if (submit) { submit.disabled = false; submit.textContent = "Retry KYC submission"; }
+    const cleanupNote = cleanupUploads && !draftCleaned ? " Unsubmitted uploads, if any, remain private and may need support cleanup." : "";
+    toast(`${error.message || "Could not submit your KYC. Please retry."}${cleanupNote}`, "error");
+  }
+}
+async function openPartnerKycDocument(uid, documentType) {
+  if (!isAdmin()) { toast("Only the authorized admin can view partner KYC documents.", "error"); return; }
+  const document = PARTNER_KYC_DOCUMENTS.find((entry) => entry.id === documentType);
+  if (!document || !state.currentUser) return;
+  try {
+    const token = await state.currentUser.getIdToken();
+    const response = await fetch("/api/admin/partner-applications/document", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+      body: JSON.stringify({ uid, documentType })
+    });
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({}));
+      throw new Error(error.error || "The secure document viewer could not load this file.");
+    }
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const contentType = response.headers.get("content-type") || blob.type;
+    const preview = contentType.startsWith("image/")
+      ? `<img class="kyc-preview-image" src="${url}" alt="Private ${escapeHTML(document.label)} for review">`
+      : `<div class="kyc-pdf-note"><span class="trust-icon">${icon("receipt", 20)}</span><strong>PDF ready for secure review</strong><p>Open or download this private document. The link expires when this dialog closes.</p><a class="btn btn-primary" href="${url}" download="royal-swaad-${documentType}.pdf">Open PDF</a></div>`;
+    openOverlay(`<div class="modal-head"><div><div class="kicker">Private partner KYC</div><h2>${escapeHTML(document.label)}</h2><p>Served to this verified admin session only; no public download URL is created.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon("close", 16)}</button></div><div class="modal-body kyc-preview-body">${preview}</div>`, { wide: true });
+    state.partnerKycPreviewUrls.push(url);
+  } catch (error) {
+    toast(error.message || "Could not open this private KYC document.", "error");
   }
 }
 async function reviewPartnerApplication(uid, decision) {
@@ -2602,7 +2784,7 @@ async function authenticatedFetch(url, body) {
     body: JSON.stringify(body)
   });
   const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(result.error || "The secure order service could not complete this request.");
+  if (!response.ok) { const error = new Error(result.error || "The secure service could not complete this request."); error.status = response.status; throw error; }
   return result;
 }
 async function completeOrder(order, paymentMethod) {
@@ -2700,14 +2882,12 @@ async function assignPartner(orderId, partnerUid) {
   if (!isAdmin() || !fb) { toast("Admin access is required to assign deliveries.", "error"); return; }
   const uid = String(partnerUid || "").trim();
   if (!uid) { toast("Enter the delivery partner's Firebase UID first.", "warning"); return; }
-  const order = state.orders.find((entry) => entry.id === orderId);
-  if (!order) return;
   try {
-    const saved = await saveOrderUpdate(orderId, { partnerUid: uid, partnerName: "Delivery partner", partnerPhone: state.settings.supportPhone || "" });
-    if (!saved) return;
-    await fb.set(fb.ref(fb.db, `partnerAssignments/${uid}/${orderId}`), true);
-    toast("Delivery partner assigned.");
-  } catch (error) { handleFirebaseError("assign-partner", error); toast("Could not assign the partner. Check admin permissions.", "error"); }
+    const result = await authenticatedFetch("/api/admin/orders/assign-partner", { orderId, partnerUid: uid });
+    state.orders = state.orders.map((order) => order.id === orderId ? result.order : order);
+    render();
+    toast("KYC-approved delivery partner assigned.");
+  } catch (error) { toast(error.message || "Could not assign the partner.", "error"); }
 }
 function callPartner(orderId) {
   const order = state.orders.find((entry) => entry.id === orderId);
@@ -2772,6 +2952,9 @@ async function signOut() {
   detach(state.partnerApplicationsUnsub);
   state.partnerApplicationsUnsub = null;
   state.partnerApplications = {};
+  state.partnerApplicationStatus = "not_started";
+  state.partnerKycStatus = "not_started";
+  state.partnerKycApproved = false;
   state.currentUser = null;
   state.role = "customer";
   state.mode = "customer";
@@ -2942,6 +3125,9 @@ async function initializeFirebase() {
         detach(state.partnerApplicationsUnsub);
         state.partnerApplicationsUnsub = null;
         state.partnerApplications = {};
+        state.partnerApplicationStatus = "not_started";
+        state.partnerKycStatus = "not_started";
+        state.partnerKycApproved = false;
         state.role = "customer";
         state.adminClaim = false;
         state.mode = "customer";
@@ -2955,10 +3141,22 @@ async function initializeFirebase() {
         const token = await fb.getIdTokenResult(user);
         claims = token.claims || {};
       } catch {}
+      if (state.currentUser?.uid !== user.uid) return;
       const normalizedEmail = String(user.email || "").trim().toLowerCase();
+      const googleAccount = claims.firebase?.sign_in_provider === "google.com";
       state.adminClaim = claims.admin === true;
-      const verifiedAdmin = normalizedEmail === ADMIN_EMAIL && user.emailVerified === true && state.adminClaim;
-      state.role = verifiedAdmin ? "admin" : claims.deliveryPartner === true ? "deliveryPartner" : "customer";
+      const verifiedAdmin = googleAccount && normalizedEmail === ADMIN_EMAIL && user.emailVerified === true && state.adminClaim;
+      let partnerStatus = { status: "not_started", kycStatus: "not_started", active: false };
+      if (!verifiedAdmin && googleAccount && claims.deliveryPartner === true) {
+        try { partnerStatus = await authenticatedFetch("/api/partner/status", {}); }
+        catch (error) { partnerStatus = { status: "needs_kyc", kycStatus: "unavailable", active: false }; if (error?.status === 403) toast("Continue with Google to use delivery-partner access.", "warning"); }
+      }
+      if (state.currentUser?.uid !== user.uid) return;
+      state.partnerApplicationStatus = partnerStatus.status || "not_started";
+      state.partnerKycStatus = partnerStatus.kycStatus || "not_started";
+      state.partnerKycApproved = partnerStatus.active === true;
+      const activePartner = googleAccount && claims.deliveryPartner === true && state.partnerKycApproved;
+      state.role = verifiedAdmin ? "admin" : activePartner ? "deliveryPartner" : "customer";
       if (state.role !== "admin") {
         detach(state.partnerApplicationsUnsub);
         state.partnerApplicationsUnsub = null;
@@ -2980,8 +3178,8 @@ async function initializeFirebase() {
         sessionStorage.removeItem(ADMIN_LOGIN_KEY);
         sessionStorage.removeItem(PARTNER_JOIN_KEY);
       } catch {}
-      if (adminLoginPending && state.role !== "admin") toast(`Admin access requires the verified ${ADMIN_EMAIL} account and its Firebase admin claim.`, "error");
-      if (partnerJoinPending) window.setTimeout(openPartnerJoin, 0);
+      if (adminLoginPending && state.role !== "admin") toast(`Admin access requires the verified Google account ${ADMIN_EMAIL} and its Firebase admin claim.`, "error");
+      if (partnerJoinPending || (googleAccount && !verifiedAdmin && claims.deliveryPartner === true && !activePartner)) window.setTimeout(openPartnerJoin, 0);
     });
   } catch (error) {
     console.warn("Firebase SDK unavailable.", error);
@@ -3161,6 +3359,7 @@ function handleAction(action, button, clickEvent) {
     case "google-signin": openGoogleSignIn(); break;
     case "admin-login": startAdminLogin(); break;
     case "partner-join": openPartnerJoin(); break;
+    case "view-kyc-document": openPartnerKycDocument(id, button.dataset.value || ""); break;
     case "review-partner-application": reviewPartnerApplication(id, button.dataset.value || ""); break;
     case "sign-out": signOut(); break;
     case "add-menu-item": openMenuItemModal(); break;
@@ -3251,9 +3450,8 @@ initializeBrandIntro();
 render();
 initializePaymentConfig();
 initializeFirebase();
-eFirebase();
 
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6356fbd1ed2e727',t:'MTc5NjE2MzE3OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6356fbd1ed2e727',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
