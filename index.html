@@ -113,8 +113,8 @@ input,select,textarea{font-family:inherit}
 
 /* ============ FILTER BAR ============ */
 .filter-bar{display:flex;gap:12px;align-items:center;margin:6px 0 18px;flex-wrap:wrap}
-.search-box{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:0 14px;height:50px}
-.search-box input{flex:1;border:none;outline:none;height:100%;font-size:.92rem;background:transparent;color:var(--ink)}
+.search-box{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:0 14px;height:50px;min-width:0}
+.search-box input{flex:1;border:none;outline:none;height:100%;font-size:.92rem;background:transparent;color:var(--ink);min-width:0}
 .search-box input::placeholder{color:#b99b7a}
 .toggle-veg{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;height:50px;padding:0 16px;font-weight:600;font-size:.84rem;color:var(--ink-soft);user-select:none;cursor:pointer}
 .toggle-veg input{accent-color:var(--veg);width:20px;height:20px;cursor:pointer}
@@ -155,8 +155,8 @@ input,select,textarea{font-family:inherit}
 /* ============ CART DRAWER ============ */
 .overlay{position:fixed;inset:0;background:rgba(40,5,5,.55);backdrop-filter:blur(2px);z-index:1000;opacity:0;pointer-events:none;transition:.3s}
 .overlay.show{opacity:1;pointer-events:auto}
-.cart-drawer{position:fixed;top:0;right:-440px;width:min(430px,100vw);height:100dvh;background:var(--cream);z-index:1100;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.35);transition:right .35s cubic-bezier(.22,1,.36,1)}
-.cart-drawer.open{right:0}
+.cart-drawer{position:fixed;top:0;right:0;transform:translateX(110%);width:min(430px,100vw);height:100dvh;background:var(--cream);z-index:1100;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.cart-drawer.open{transform:translateX(0)}
 .cart-head{background:var(--maroon);color:var(--gold-3);padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--gold)}
 .cart-head h3{font-family:'Playfair Display';font-size:1.15rem;color:var(--gold)}
 .cart-head button{margin-left:auto;background:rgba(255,255,255,.15);color:#fff;width:38px;height:38px;border-radius:10px;font-size:1.1rem}
@@ -516,7 +516,9 @@ button,a,input,select,label.toggle-veg{touch-action:manipulation}
 }
 @media (max-width:900px){
   .login-side{display:none}
-  .login-card{grid-template-columns:1fr;max-width:460px}
+  .login-card{grid-template-columns:minmax(0,1fr);max-width:460px}
+  .login-form{min-width:0}
+  .login-form b,.login-form p{overflow-wrap:anywhere}
   .admin-email{display:none}
   .menu-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
 }
@@ -701,6 +703,64 @@ body.store-offline .floating-cart-bar .fcb-btn{opacity:.65}
 .cart-closed-note{display:none;background:#fef2f2;border:1.5px dashed #ef4444;color:#b91c1c;font-size:.75rem;font-weight:700;border-radius:12px;padding:9px 12px;margin-top:10px;text-align:center}
 body.store-offline .cart-closed-note{display:block}
 body.store-offline #go-checkout{opacity:.5;pointer-events:none}
+/* 320px topbar fix */
+@media (max-width:560px){
+  .store-pill{font-size:.53rem;padding:4px 8px;flex-shrink:0;white-space:nowrap}
+  .brand-name{white-space:nowrap}
+}
+@media (max-width:380px){
+  .store-pill{display:none}
+  .brand-logo{width:36px;height:36px}
+  .brand-name{font-size:.88rem}
+  .brand-name small{font-size:.42rem;letter-spacing:1.3px}
+}
+
+/* ═══════════ CUSTOMER LIVE-LOCATION SHARE (track page) ═══════════ */
+.share-loc-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:linear-gradient(160deg,#0d9488,#0f766e);color:#fff;font-weight:800;padding:13px;border-radius:14px;font-size:.9rem;box-shadow:0 5px 0 #134e4a;margin-top:10px;letter-spacing:.3px;transition:.2s}
+.share-loc-btn:hover{filter:brightness(1.07)}
+.share-loc-btn.sharing{background:linear-gradient(160deg,#16a34a,#15803d);box-shadow:0 5px 0 #14532d;animation:sharePulse 1.8s infinite}
+@keyframes sharePulse{0%,100%{box-shadow:0 5px 0 #14532d,0 0 0 0 rgba(22,163,74,.45)}50%{box-shadow:0 5px 0 #14532d,0 0 0 7px rgba(22,163,74,.15)}}
+.share-loc-btn:disabled{opacity:.6;cursor:default}
+.share-loc-status{display:none;align-items:center;gap:8px;font-size:.72rem;font-weight:700;color:#065f46;background:#ecfdf5;border:1.5px dashed #34d399;border-radius:12px;padding:8px 12px;margin-top:8px;line-height:1.5}
+.share-loc-status.on{display:flex}
+.share-loc-status.err{display:flex;color:#b91c1c;background:#fef2f2;border-color:#fca5a5}
+.live-dot-green{width:9px;height:9px;border-radius:50%;background:#16a34a;animation:blink 1s infinite;flex-shrink:0}
+
+/* ═══════════ ADMIN — customer live location button & modal ═══════════ */
+.oa-loc{background:#0d9488}
+.oa-loc.live{background:#dc2626;animation:locBlink 1.3s infinite}
+@keyframes locBlink{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}50%{box-shadow:0 0 0 6px rgba(220,38,38,.12)}}
+.loc-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.loc-chip{background:var(--cream-2);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.73rem;color:var(--ink-soft);font-weight:600}
+.loc-chip b{color:var(--maroon)}
+.loc-chip.live-chip{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+.loc-map-wrap{height:min(52vh,440px);border-radius:18px;overflow:hidden;border:3px solid var(--gold-2);box-shadow:var(--shadow)}
+#admin-loc-map{width:100%;height:100%}
+.loc-note{font-size:.68rem;color:#8a6a48;margin-top:10px;line-height:1.6}
+.loc-stopped{display:none;background:#fef2f2;border:1.5px dashed #ef4444;color:#b91c1c;border-radius:12px;padding:8px 12px;font-size:.74rem;font-weight:700;margin-bottom:10px}
+.loc-stopped.show{display:flex;align-items:center;gap:8px}
+
+/* ═══════════ SMALL-SCREEN SAFEGUARDS (min-content blowout fixes) ═══════════ */
+.track-grid > *, .orders-grid > *, .analytics-grid > *, .stats-row > * { min-width: 0; }
+.panel-body, .panel-head { min-width: 0; }
+.panel-body, #summary-pay, #summary-addr, #summary-items, .summary-row { overflow-wrap: break-word; }
+input, textarea, select { min-width: 0; }
+canvas { min-width: 0; }
+.chat-input-row input { min-width: 0; }
+.form-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.form-grid > * { min-width: 0; }
+.admin-form .form-grid { grid-template-columns: repeat(auto-fit, minmax(min(150px,100%), 1fr)); }
+.field input, .field textarea, .field select { width: 100%; box-sizing: border-box; }
+.map-eta-chip { white-space: normal; text-align: center; max-width: 94%; }
+@media (max-width: 380px) {
+  .panel-body { padding: 12px; }
+  .tstep b { font-size: .8rem; }
+}
+
+@media (max-width: 560px) {
+  .section-head { flex-wrap: wrap; align-items: center; gap: 10px; }
+  .section-head > .status-pill { order: 3; }
+}
 
 
 /* ═══════════ SINGLE-FILE APP: VIEW ROUTER ═══════════ */
@@ -894,6 +954,8 @@ body.store-offline #go-checkout{opacity:.5;pointer-events:none}
             <div class="eta-bar"><div class="eta-fill" id="eta-fill"></div></div>
             <div class="timeline" id="timeline"></div>
             <button class="call-btn" id="call-rider-btn">📞 Call Delivery Partner</button>
+            <button class="share-loc-btn" id="share-loc-btn">📍 Share Live Location with TRS</button>
+            <div class="share-loc-status" id="share-loc-status"></div>
           </div>
         </div>
 
@@ -985,7 +1047,7 @@ body.store-offline #go-checkout{opacity:.5;pointer-events:none}
     <form class="login-form" id="login-form" novalidate>
       <span class="lock-badge">🔒 RESTRICTED ACCESS — OWNER ONLY</span>
       <h3>Admin Login</h3>
-      <p style="font-size:.78rem;color:#6b4a2b">Only <b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b9cad6d6cbcad1c0d8d4cfd0cad1ced8d2d8cbd4d88a8ef9ded4d8d0d597dad6d4">[email&#160;protected]</a></b> may enter this panel.</p>
+      <p style="font-size:.78rem;color:#6b4a2b">Only <b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="582b37372a2b302139352e312b302f3933392a35396b6f183f35393134763b3735">[email&#160;protected]</a></b> may enter this panel.</p>
       <div class="login-error" id="login-error"></div>
       <button type="button" class="google-btn" id="google-signin-btn">
         <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.6 4 24 4 13.4 4 4.8 12.6 4.8 23.2S13.4 42.4 24 42.4 43.2 33.8 43.2 23.2c0-1.1-.1-2.1-.4-3.1z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.9 18.9 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 42.4c5.5 0 10.4-2.1 14.2-5.6l-6.6-5.4c-2.1 1.6-4.7 2.6-7.6 2.6-5.2 0-9.6-3.3-11.3-8L6.1 32.2C9.4 38.6 16.2 42.4 24 42.4z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.8l6.6 5.4C36.7 39.2 43.2 32.9 43.2 23.2c0-1.1-.1-2.1-.4-3.1z"/></svg>
@@ -1111,6 +1173,25 @@ body.store-offline #go-checkout{opacity:.5;pointer-events:none}
   </div>
 </div>
 
+<!-- ══════════ CUSTOMER LIVE LOCATION MODAL ══════════ -->
+<div class="modal loc-modal" id="loc-modal" role="dialog" aria-modal="true" aria-label="Customer live location">
+  <div class="modal-card" style="width:min(880px,100%)">
+    <div class="modal-head"><h3>📍 Customer Live Location — <span id="loc-order-id">#—</span></h3><button id="close-loc-modal" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <div class="loc-stopped" id="loc-stopped">⚠️ Customer has stopped sharing — showing last known position.</div>
+      <div class="loc-stats">
+        <span class="loc-chip live-chip">🔴 LIVE: <b id="loc-cust-coords">—</b></span>
+        <span class="loc-chip">📏 Distance from shop: <b id="loc-distance">—</b></span>
+        <span class="loc-chip">🎯 Accuracy: <b>±<span id="loc-accuracy">—</span> m</b></span>
+        <span class="loc-chip">🕐 Updated: <b id="loc-updated">—</b></span>
+        <a class="btn btn-gold" id="loc-gmaps" href="#" target="_blank" rel="noopener" style="padding:9px 16px;font-size:.8rem">🧭 Turn-by-Turn</a>
+      </div>
+      <div class="loc-map-wrap"><div id="admin-loc-map"></div></div>
+      <p class="loc-note">📌 The customer chooses to share this — it stops automatically when the order is delivered, is marked complete, or they tap “Stop sharing”. Never shared without consent.</p>
+    </div>
+  </div>
+</div>
+
 
 </section>
 
@@ -1129,7 +1210,7 @@ body.store-offline #go-checkout{opacity:.5;pointer-events:none}
     </div>
     <div>
       <h4>Call the Kitchen</h4>
-      <p><a href="tel:+919876543210">+91 98765 43210</a><br><a href="https://wa.me/919876543210">WhatsApp: +91 98765 43210</a><br><a href="/cdn-cgi/l/email-protection#84f7ebebf6f7ecfde5e9f2edf7ecf3e5efe5f6e9e5b7b3c4e3e9e5ede8aae7ebe9"><span class="__cf_email__" data-cfemail="4c3f23233e3f24352d213a253f243b2d272d3e212d7f7b0c2b212d2520622f2321">[email&#160;protected]</span></a></p>
+      <p><a href="tel:+919876543210">+91 98765 43210</a><br><a href="https://wa.me/919876543210">WhatsApp: +91 98765 43210</a><br><a href="/cdn-cgi/l/email-protection#c1b2aeaeb3b2a9b8a0acb7a8b2a9b6a0aaa0b3aca0f2f681a6aca0a8adefa2aeac"><span class="__cf_email__" data-cfemail="f685999984859e8f979b809f859e81979d97849b97c5c1b6919b979f9ad895999b">[email&#160;protected]</span></a></p>
     </div>
   </div>
   <div class="footer-bottom">© <span id="foot-year"></span> TRS The Royal Swaad · Made with 🧡 in Bhopal · FSSAI Lic. 10821012000000</div>
@@ -1389,8 +1470,13 @@ const DB = (() => {
 
   const K = { menu: 'trs_menu_v1', orders: 'trs_orders_v1', myOrders: 'trs_my_orders', lastRead: 'trs_chat_lastread', store: 'trs_store_status' };
 
-  /* ---------------- init ---------------- */
-  async function init() {
+  /* ---------------- init (memoized: concurrent callers share one attempt) ---------------- */
+  let initP = null;
+  function init() {
+    if (!initP) initP = doInit().catch(e => { initP = null; throw e; });
+    return initP;
+  }
+  async function doInit() {
     let fbOk = false;
     try {
       if (!(typeof window !== 'undefined' && window.__TRS_FORCE_DEMO__ === 1) &&
@@ -1589,6 +1675,19 @@ const DB = (() => {
     return () => { TRSBus.off('orders-changed', h); TRSBus.off('local-write', h); };
   }
 
+  /* ---------------- CUSTOMER LIVE LOCATION ---------------- */
+  async function setCustomerLocation(orderId, loc) {
+    const v = loc ? { lat: loc.lat, lng: loc.lng, accuracy: Math.round(loc.accuracy || 0), updatedAt: Date.now(), sharing: true } : null;
+    if (mode === 'firebase') {
+      if (v) await fdb.ref('orders/' + orderId + '/customerLocation').set(v);
+      else await fdb.ref('orders/' + orderId + '/customerLocation').remove();
+      return;
+    }
+    const orders = TRSStorage.get(K.orders, []) || [];
+    const i = orders.findIndex(x => x.id === orderId || x.key === orderId);
+    if (i > -1) { orders[i].customerLocation = v; TRSStorage.set(K.orders, orders); }
+  }
+
   /* ---------------- STORE ONLINE / OFFLINE ---------------- */
   function listenStoreStatus(cb) {
     if (mode === 'firebase') {
@@ -1623,7 +1722,8 @@ const DB = (() => {
     listenMenu, ensureSeedMenu, addMenuItem, updateMenuItem, deleteMenuItem,
     placeOrder, listenOrders, listenOrder, updateStatus, setRiderLocation, getMyOrders,
     sendChat, listenChat, lastRead, markRead,
-    listenStoreStatus, setStoreStatus, getStoreStatus
+    listenStoreStatus, setStoreStatus, getStoreStatus,
+    setCustomerLocation
   };
 })();
 
@@ -1825,10 +1925,10 @@ $('#sort-select').addEventListener('change', e => { state.sort = e.target.value;
 function renderReviews() {
   $('#review-grid').innerHTML = REVIEWS.map(r => `
     <div class="food-card" style="padding:16px">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">
         <span style="font-size:2rem">${r.emoji}</span>
-        <span><b style="color:var(--maroon)">${trsEscape(r.name)}</b><br><small style="color:#a98a63">${trsEscape(r.area)}, Bhopal</small></span>
-        <span style="margin-left:auto;color:#eab308;letter-spacing:2px">${'★'.repeat(r.stars)}</span>
+        <span style="min-width:0"><b style="color:var(--maroon)">${trsEscape(r.name)}</b><br><small style="color:#a98a63">${trsEscape(r.area)}, Bhopal</small></span>
+        <span style="margin-left:auto;color:#eab308;letter-spacing:2px;white-space:nowrap">${'★'.repeat(r.stars)}</span>
       </div>
       <p style="font-size:.84rem;color:#4a3220;line-height:1.55">“${trsEscape(r.text)}”</p>
     </div>`).join('');
@@ -2067,9 +2167,10 @@ async function finalizeOrder(payload) {
 /* ═══════════════ TRS — track.js (inline) ═══════════════ */
 (function () {
 'use strict';
-let currentChatId = null;
 /* ============================================================
    TRS The Royal Swaad — Live order tracking
+   Standalone page (track.html) auto-boots; the single-file build
+   drives it via hash routes (#/track/<id>) through window.TRSTrack.
    ============================================================ */
 'use strict';
 
@@ -2079,13 +2180,21 @@ const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 let currentOrder = null;
 let map = null, markers = {}, routeLine = null, mapReady = false;
 let orderUnsub = null, lookupUnsub = null, chatUnsub = null;
-let chatStaticWired = false, callWired = false;
+let chatStaticWired = false, callWired = false, shareWired = false;
+let currentTrackOrderId = null, currentChatId = null;
+let watchId = null;
+let lastShareSent = { t: 0, lat: null, lng: null };
+let shareEverOk = false;
+let shareResumeAttempted = false;
 
 function teardownTrack() {
   if (orderUnsub) { orderUnsub(); orderUnsub = null; }
   if (lookupUnsub) { lookupUnsub(); lookupUnsub = null; }
   if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+  stopSharing(true);
+  shareResumeAttempted = false;
   currentOrder = null;
+  currentTrackOrderId = null; currentChatId = null;
 }
 
 function openTrack(id) {
@@ -2095,18 +2204,28 @@ function openTrack(id) {
   $('#notfound-view').style.display = 'none';
   $('#track-view').style.display = 'none';
   if (!want) { showLookup(); return; }
+  currentTrackOrderId = want;
   $('#track-view').style.display = 'block';
   initMap();
-  watchOrder(want);
-  wireChat(want);
   wireCall();
+  wireShareLocation();
+  refreshShareUI();
+  // Wait for (possibly still-running) Firebase detection so deep-links don't subscribe in the wrong mode
+  DB.init()
+    .catch(() => 'local')
+    .then(() => { if (currentTrackOrderId !== want) return; watchOrder(want); wireChat(want); });
 }
 window.TRSTrack = { open: openTrack };
 
 /* ============ LOOKUP VIEW ============ */
 function showLookup() {
   $('#lookup-view').style.display = 'block';
-  const go = () => { const v = $('#lookup-input').value.trim().toUpperCase(); if (v) location.hash = '#/track/' + encodeURIComponent(v); };
+  const go = () => {
+    const v = $('#lookup-input').value.trim().toUpperCase();
+    if (!v) return;
+    if (document.getElementById('view-track')) location.hash = '#/track/' + encodeURIComponent(v);
+    else window.location.href = 'track.html?id=' + encodeURIComponent(v);
+  };
   $('#lookup-btn').addEventListener('click', go);
   $('#lookup-input').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
 
@@ -2118,7 +2237,8 @@ function showLookup() {
     box.style.display = 'block';
     list.innerHTML = mineOrders.map(o => {
       const meta = STATUS_META[o.status] || STATUS_META.placed;
-      return `<a class="my-order-chip" href="#/track/${encodeURIComponent(o.id || o.key)}"><span>${meta.icon} ${trsEscape(o.id || o.key)}</span><span>${meta.label} · ${trsMoney(o.total)}</span></a>`;
+      const href = document.getElementById('view-track') ? `#/track/${encodeURIComponent(o.id || o.key)}` : `track.html?id=${encodeURIComponent(o.id || o.key)}`;
+      return `<a class="my-order-chip" href="${href}"><span>${meta.icon} ${trsEscape(o.id || o.key)}</span><span>${meta.label} · ${trsMoney(o.total)}</span></a>`;
     }).join('');
   });
 }
@@ -2135,9 +2255,15 @@ function watchOrder(id) {
     }
     settled = true;
     currentOrder = order;
+    resumeShareIfNeeded(order);
     $('#lookup-view').style.display = 'none';
     $('#notfound-view').style.display = 'none';
     $('#track-view').style.display = 'block';
+    // order finished → auto stop sharing
+    if ((order.status === 'delivered' || order.status === 'cancelled') && watchId !== null) {
+      stopSharing(true);
+      setShareStatus('✅ Order complete — live location sharing stopped automatically', false);
+    }
     renderOrder(order);
     updateMap(order);
   });
@@ -2171,6 +2297,10 @@ function etaMinutes(order) {
     default: return 0;
   }
 }
+const liveCustomerPoint = order => {
+  const l = order && order.customerLocation;
+  return (l && l.sharing) ? { lat: l.lat, lng: l.lng } : null;
+};
 
 function renderOrder(order) {
   const meta = STATUS_META[order.status] || STATUS_META.placed;
@@ -2192,16 +2322,16 @@ function renderOrder(order) {
   $('#eta-fill').style.background = cancelled ? '#ef4444' : '';
   $('#map-eta-chip').textContent = cancelled ? '❌ Order cancelled by the kitchen'
     : delivered ? '✅ Delivered — enjoy your royal meal!'
-    : order.status === 'out_for_delivery' ? `🛵 Rider is ${(haversine(order.rider || TRS.restaurant, TRS.customerPoint)).toFixed(1)} km away · ~${eta} min`
+    : order.status === 'out_for_delivery' ? `🛵 Rider is ${(haversine(order.rider || TRS.restaurant, liveCustomerPoint(order) || TRS.customerPoint)).toFixed(1)} km away · ~${eta} min`
     : '👨‍🍳 Kitchen is preparing your order…';
 
   // Timeline
   const steps = [
-    { key: 'placed', label: 'Order Placed', hint: t => 'Received at ' + fmtTime(t) },
-    { key: 'accepted', label: 'Accepted by Kitchen', hint: () => 'Our chef is on it' },
-    { key: 'preparing', label: 'Preparing', hint: () => 'Slow-cooked with ghee & masala' },
-    { key: 'out_for_delivery', label: 'Out for Delivery', hint: () => 'Rider Ramesh picked it up' },
-    { key: 'delivered', label: 'Delivered', hint: () => 'Enjoy your meal! 🎉' }
+    { key: 'placed', label: 'Order Placed' },
+    { key: 'accepted', label: 'Accepted by Kitchen' },
+    { key: 'preparing', label: 'Preparing' },
+    { key: 'out_for_delivery', label: 'Out for Delivery' },
+    { key: 'delivered', label: 'Delivered' }
   ];
   const curIdx = Math.max(0, STATUS_ORDER.indexOf(order.status));
   const hist = order.statusHistory || [];
@@ -2259,10 +2389,20 @@ function initMap() {
 }
 function updateMap(order) {
   const r = order.rider || (order.status === 'delivered' ? C_PT : R_PT);
+  const liveCust = liveCustomerPoint(order);
   if (mapReady && map) {
     markers.rider.setLatLng([r.lat, r.lng]);
     markers.rider.setIcon(divIcon(order.status === 'delivered' ? '✅' : '🛵', order.status === 'delivered' ? 'Delivered!' : 'Ramesh · Rider'));
-    // rider trailed portion of route in green
+    const custLL = liveCust ? [liveCust.lat, liveCust.lng] : [C_PT.lat, C_PT.lng];
+    if (markers.customer) {
+      markers.customer.setLatLng(custLL);
+      markers.customer.setIcon(divIcon(liveCust ? '📍' : '🏠', liveCust ? 'You · LIVE GPS' : 'You — MP Nagar'));
+    }
+    const acc = order.customerLocation && order.customerLocation.accuracy;
+    if (liveCust && acc) {
+      if (markers.acc) { markers.acc.setLatLng(custLL); markers.acc.setRadius(acc); }
+      else markers.acc = L.circle(custLL, { radius: acc, color: '#0d9488', weight: 2, fillColor: '#14b8a6', fillOpacity: .15 }).addTo(map);
+    } else if (markers.acc) { map.removeLayer(markers.acc); markers.acc = null; }
     if (routeLine) routeLine.setStyle({ dashArray: '10 10' });
     return;
   }
@@ -2283,6 +2423,8 @@ function drawFallbackMap(order) {
   if (!c || !c.classList.contains('show')) return;
   const ctx = c.getContext('2d');
   const W = c.width, H = c.height;
+  const liveCust = liveCustomerPoint(order);
+  const custPt = liveCust || C_PT;
   // backdrop
   const bg = ctx.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, '#eef3e4'); bg.addColorStop(1, '#dfe9d2');
@@ -2298,25 +2440,25 @@ function drawFallbackMap(order) {
   [[0, 185, W, 175], [0, 400, W, 415], [225, 0, 215, H], [500, 0, 520, H]].forEach(l => { ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke(); });
   ctx.setLineDash([]);
   // coordinates mapping
-  const minLat = Math.min(R_PT.lat, C_PT.lat) - 0.004, maxLat = Math.max(R_PT.lat, C_PT.lat) + 0.004;
-  const minLng = Math.min(R_PT.lng, C_PT.lng) - 0.004, maxLng = Math.max(R_PT.lng, C_PT.lng) + 0.004;
+  const minLat = Math.min(R_PT.lat, custPt.lat) - 0.004, maxLat = Math.max(R_PT.lat, custPt.lat) + 0.004;
+  const minLng = Math.min(R_PT.lng, custPt.lng) - 0.004, maxLng = Math.max(R_PT.lng, custPt.lng) + 0.004;
   const px = p => [((p.lng - minLng) / (maxLng - minLng)) * (W - 160) + 80, H - (((p.lat - minLat) / (maxLat - minLat)) * (H - 160) + 80)];
-  const [rx, ry] = px(R_PT), [cx, cy] = px(C_PT);
-  const rider = order.rider || (order.status === 'delivered' ? C_PT : R_PT);
+  const [rx, ry] = px(R_PT), [cx, cy] = px(custPt);
+  const rider = order.rider || (order.status === 'delivered' ? custPt : R_PT);
   const [kx, ky] = px(rider);
   // route
   ctx.strokeStyle = '#f97316'; ctx.lineWidth = 6; ctx.setLineDash([14, 10]); ctx.lineDashOffset = -dashOffset * 2;
   ctx.beginPath(); ctx.moveTo(rx, ry); ctx.quadraticCurveTo((rx + cx) / 2, Math.min(ry, cy) - 60, cx, cy); ctx.stroke(); ctx.setLineDash([]);
   // pins
   ctx.font = '44px serif'; ctx.textAlign = 'center';
-  ctx.fillText('🍽️', rx, ry); ctx.fillText('🏠', cx, cy);
+  ctx.fillText('🍽️', rx, ry); ctx.fillText(liveCust ? '📍' : '🏠', cx, cy);
   if (order.status === 'delivered') { ctx.fillText('✅', kx, ky); }
   else if (order.status !== 'placed' && order.status !== 'accepted') { ctx.fillText('🛵', kx, ky - 4); }
   // labels
   ctx.font = 'bold 15px Poppins, sans-serif';
   ctx.fillStyle = '#3a0606';
   ctx.fillText('TRS — New Market', rx, ry + 24);
-  ctx.fillText('You — MP Nagar', cx, cy + 24);
+  ctx.fillText(liveCust ? 'You · LIVE GPS' : 'You — MP Nagar', cx, cy + 24);
   ctx.fillStyle = '#7a1414'; ctx.font = 'bold 17px Poppins, sans-serif';
   ctx.fillText('Bhopal · Live Route', W / 2, 30);
   dashOffset += 1.4;
@@ -2327,22 +2469,21 @@ setInterval(() => { const c = $('#map-fallback'); if (c && c.classList.contains(
 const QUICK = ['Where is my order? 🛵', 'Please ring the doorbell 🔔', 'Less spicy please 🌶️', 'Keep the change 👍', 'Thank you! 🙏'];
 let autoAcked = false;
 function wireChat(id) {
-  if (!chatStaticWired) {
-  chatStaticWired = true;
-  const qc = $('#chat-quick');
-  qc.innerHTML = QUICK.map(q => `<button class="quick-chip" type="button">${trsEscape(q)}</button>`).join('');
-  $$('.quick-chip', qc).forEach(b => b.addEventListener('click', () => sendMsg(currentChatId, b.textContent)));
-
-  const form = $('#chat-form'), input = $('#chat-input');
-  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value.trim(); if (!v) return; sendMsg(currentChatId, v); input.value = ''; });
-  }
   currentChatId = id;
+  if (!chatStaticWired) {
+    chatStaticWired = true;
+    const qc = $('#chat-quick');
+    qc.innerHTML = QUICK.map(q => `<button class="quick-chip" type="button">${trsEscape(q)}</button>`).join('');
+    $$('.quick-chip', qc).forEach(b => b.addEventListener('click', () => sendMsg(currentChatId, b.textContent)));
+
+    const form = $('#chat-form'), input = $('#chat-input');
+    form.addEventListener('submit', e => { e.preventDefault(); const v = input.value.trim(); if (!v) return; sendMsg(currentChatId, v); input.value = ''; });
+  }
 
   let firstPaint = true;
   if (chatUnsub) chatUnsub();
   chatUnsub = DB.listenChat(id, msgs => {
     const box = $('#chat-msgs');
-    const keep = box.querySelector('.bubble.them'); // keep welcome bubble only initially
     box.innerHTML = msgs.length ? '' : (firstPaint ? box.innerHTML : `<div class="bubble them">👋 Namaste! I'm Ramesh. Message me anytime!<small>TRS · Rider</small></div>`);
     msgs.forEach(m => {
       const me = m.from === 'customer';
@@ -2397,6 +2538,115 @@ function wireCall() {
   $('#speaker-btn').addEventListener('click', function () { this.classList.toggle('on'); });
 }
 
+/* ============ CUSTOMER LIVE-LOCATION SHARING → ADMIN ============ */
+function wireShareLocation() {
+  const btn = $('#share-loc-btn');
+  if (!btn || shareWired) return;
+  shareWired = true;
+  btn.addEventListener('click', toggleShareLocation);
+}
+function setShareStatus(text, isErr) {
+  const st = $('#share-loc-status');
+  if (!st) return;
+  st.textContent = text;
+  st.classList.toggle('err', !!isErr);
+  st.classList.add('on');
+}
+function clearShareStatus() {
+  const st = $('#share-loc-status');
+  if (st) st.classList.remove('on', 'err');
+}
+function refreshShareUI() {
+  const btn = $('#share-loc-btn');
+  if (!btn) return;
+  if (watchId !== null) {
+    btn.classList.add('sharing');
+    btn.innerHTML = '🟢 Sharing Live Location — <u>tap to stop</u>';
+  } else {
+    btn.classList.remove('sharing');
+    btn.innerHTML = '📍 Share Live Location with TRS';
+  }
+}
+function toggleShareLocation() {
+  if (watchId !== null) { stopSharing(false); return; }
+  if (!('geolocation' in navigator)) { setShareStatus('❌ GPS is not supported on this browser/device.', true); return; }
+  if (!currentTrackOrderId) return;
+  setShareStatus('📍 Locating you… please allow GPS access', false);
+  navigator.geolocation.getCurrentPosition(
+    pos => { onSharePos(pos); startWatching(); },
+    err => setShareStatus('❌ Could not get location: ' + (err && err.message ? err.message : 'permission denied') + '. Please allow location access.', true),
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+  );
+}
+function startWatching() {
+  if (watchId !== null || !currentTrackOrderId) return;
+  watchId = navigator.geolocation.watchPosition(onSharePos, onShareErr,
+    { enableHighAccuracy: true, maximumAge: 3000, timeout: 60000 });
+  refreshShareUI();
+}
+function onSharePos(pos) {
+  const { latitude, longitude, accuracy } = pos.coords;
+  const now = Date.now();
+  const movedEnough = !lastShareSent.lat || haversine({ lat: lastShareSent.lat, lng: lastShareSent.lng }, { lat: latitude, lng: longitude }) > 0.015;
+  if (now - lastShareSent.t < 4000 && !movedEnough) {
+    setShareStatus(`🟢 Sharing with TRS · accuracy ±${Math.round(accuracy)} m · live`, false);
+    return;
+  }
+  lastShareSent = { t: now, lat: latitude, lng: longitude };
+  shareEverOk = true;
+  DB.setCustomerLocation(currentTrackOrderId, { lat: latitude, lng: longitude, accuracy })
+    .then(() => setShareStatus(`🟢 Sharing with TRS · accuracy ±${Math.round(accuracy)} m · live`, false))
+    .catch(() => setShareStatus('❌ Could not upload location — check connection.', true));
+}
+function onShareErr(err) {
+  // watch timeouts are normal on desktops without a GPS chip — soft-warn if we already have a fix
+  if (shareEverOk) { setShareStatus('⚠️ GPS signal weak — still showing your last shared position to TRS.', false); return; }
+  setShareStatus('❌ GPS error: ' + (err && err.message ? err.message : 'unknown'), true);
+}
+/* If the page reloaded while the customer had consented, silently resume ONLY when the
+   browser still holds the geolocation permission; otherwise show a tap-to-resume hint. */
+function resumeShareIfNeeded(order) {
+  if (shareResumeAttempted || watchId !== null) return;
+  const l = order && order.customerLocation;
+  if (!l || !l.sharing) return;
+  shareResumeAttempted = true;
+  const canQuery = navigator.permissions && navigator.permissions.query;
+  const hint = () => setShareStatus('📍 You were sharing your location. Tap the button to resume.', false);
+  if (!canQuery) { hint(); return; }
+  navigator.permissions.query({ name: 'geolocation' }).then(res => {
+    if (res.state !== 'granted') { hint(); return; }
+    if (watchId !== null) return;
+    navigator.geolocation.getCurrentPosition(
+      pos => { if (watchId === null) { onSharePos(pos); startWatching(); } },
+      hint,
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  }).catch(hint);
+}
+
+function stopSharing(silent) {
+  if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+  lastShareSent = { t: 0, lat: null, lng: null };
+  shareEverOk = false;
+  shareResumeAttempted = false;
+  refreshShareUI();
+  if (currentTrackOrderId) DB.setCustomerLocation(currentTrackOrderId, null).catch(() => {});
+  if (!silent) { clearShareStatus(); trsToast('📍 Live location sharing stopped'); }
+}
+
+/* ============ STANDALONE PAGE AUTO-BOOT (track.html) ============ */
+if (!document.getElementById('view-track') && document.getElementById('track-view')) {
+  document.addEventListener('DOMContentLoaded', async () => {
+    const fy = $('#foot-year'); if (fy) fy.textContent = new Date().getFullYear();
+    try {
+      const mode = await DB.init();
+      if (mode === 'local') { $('#mode-banner').classList.add('show'); $('#mode-pill').classList.add('show'); }
+    } catch (e) { /* offline */ }
+    const params = new URLSearchParams(window.location.search);
+    openTrack(params.get('id') || '');
+  });
+}
+
 })();
 </script>
 <script>
@@ -2422,6 +2672,13 @@ const safeSession = {
    Offline/demo access to admin is intentionally disabled. */
 const ADMIN_REQUIRES_ONLINE = true;
 
+function haversineKm(a, b) {
+  const R = 6371, dLa = (b.lat - a.lat) * Math.PI / 180, dLn = (b.lng - a.lng) * Math.PI / 180;
+  const la1 = a.lat * Math.PI / 180, la2 = b.lat * Math.PI / 180;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dLn / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
 let mode = 'local';
 let ordersCache = [];
 let ordersFilter = 'all';
@@ -2432,6 +2689,7 @@ let editingId = null;
 let selectedEmoji = '🍛';
 const openChats = new Set();
 const sims = {};
+let locMap = null, locMarkers = {}, locRoute = null, locAcc = null, locModalOrderId = null;
 const seenOrderIds = new Set();
 let firstOrderPaint = true;
 
@@ -2604,6 +2862,11 @@ function showApp(email) {
   });
   $('#menu-form').addEventListener('submit', onMenuFormSubmit);
 
+  // Customer live-location modal — close handlers
+  $('#close-loc-modal').addEventListener('click', closeLocModal);
+  $('#loc-modal').addEventListener('click', e => { if (e.target.id === 'loc-modal') closeLocModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLocModal(); });
+
   // Store ONLINE / OFFLINE master switch
   wireStoreToggle();
 
@@ -2624,6 +2887,7 @@ function showApp(email) {
       lastOrdersSig = sig;
       renderOrders();
       renderAnalytics();
+      updateLocModal();
     } else {
       // Still refresh relative timestamps & unread badges without rebuilding cards
       $$('.oc-time[data-ts]').forEach(el => { el.textContent = trsTimeAgo(Number(el.dataset.ts)); });
@@ -2632,8 +2896,15 @@ function showApp(email) {
         const unread = unreadCount(o);
         const el = $(`[data-action="chat-toggle"][data-id="${cssEscape(id)}"] .unread`);
         if (el) { el.style.display = unread ? 'inline-flex' : 'none'; el.textContent = unread; }
+        const loc = o.customerLocation;
+        const locBtn = $(`[data-action="locate"][data-id="${cssEscape(id)}"]`);
+        if (loc && locBtn) {
+          locBtn.classList.toggle('live', !!loc.sharing);
+          locBtn.textContent = (loc.sharing ? '📍 LIVE · ' : '📍 Last · ') + haversineKm(TRS.restaurant, loc).toFixed(1) + ' km';
+        }
         if (openChats.has(id)) renderChatInto(id);
       });
+      updateLocModal();
     }
     renderStats();
   });
@@ -2696,6 +2967,68 @@ function wireStoreToggle() {
     }
   });
   DB.listenStoreStatus(renderStoreToggle);
+}
+
+/* ============ CUSTOMER LIVE LOCATION → ADMIN ============ */
+function openLocModal(id) {
+  locModalOrderId = id;
+  $('#loc-order-id').textContent = '#' + id;
+  $('#loc-modal').classList.add('show');
+  initLocMap();
+  setTimeout(() => { if (locMap) locMap.invalidateSize(); updateLocModal(); }, 200);
+}
+function closeLocModal() {
+  $('#loc-modal').classList.remove('show');
+  locModalOrderId = null;
+}
+function initLocMap() {
+  const el = $('#admin-loc-map');
+  if (!el) return;
+  if (locMap) { return; }
+  if (typeof L === 'undefined') {
+    el.outerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;background:#fdf3e3;color:#8a6a48;font-weight:700">🗺️ Map needs internet access (Leaflet/OSM). Coordinates shown above.</div>';
+    return;
+  }
+  const R = TRS.restaurant, C = TRS.customerPoint;
+  locMap = L.map(el, { zoomControl: true }).setView([(R.lat + C.lat) / 2, (R.lng + C.lng) / 2], 13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(locMap);
+  const icon = (emoji, label) => L.divIcon({ className: 'trs-marker', html: `<div class="marker-pin"><span class="marker-emoji">${emoji}</span><span class="marker-label">${label}</span></div>`, iconSize: [120, 70], iconAnchor: [60, 55] });
+  locMarkers.shop = L.marker([R.lat, R.lng], { icon: icon('🍽️', 'TRS — New Market') }).addTo(locMap);
+  locMarkers.cust = L.marker([C.lat, C.lng], { icon: icon('📍', 'Customer · LIVE'), zIndexOffset: 1000 }).addTo(locMap);
+  locRoute = L.polyline([[R.lat, R.lng], [C.lat, C.lng]], { color: '#0d9488', weight: 5, dashArray: '10 8', opacity: .9 }).addTo(locMap);
+  try {
+    locAcc = L.circle([C.lat, C.lng], { radius: 30, color: '#0d9488', weight: 2, fillColor: '#14b8a6', fillOpacity: .18 }).addTo(locMap);
+  } catch (e) { locAcc = null; }
+  locMap.fitBounds([[R.lat, R.lng], [C.lat, C.lng]], { padding: [60, 60] });
+  locLocIcon = icon;
+}
+let locLocIcon = null;
+function updateLocModal() {
+  if (!locModalOrderId) return;
+  const o = ordersCache.find(x => (x.id || x.key) === locModalOrderId);
+  const stopped = $('#loc-stopped');
+  if (!o) return;
+  const loc = o.customerLocation;
+  const live = loc && loc.sharing;
+  if (stopped) stopped.classList.toggle('show', !live);
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  if (!loc || !loc.lat) {
+    set('#loc-cust-coords', '—'); set('#loc-distance', '—'); set('#loc-accuracy', '—'); set('#loc-updated', '—');
+    return;
+  }
+  set('#loc-cust-coords', `${Number(loc.lat).toFixed(4)}° N, ${Number(loc.lng).toFixed(4)}° E`);
+  set('#loc-distance', haversineKm(TRS.restaurant, loc).toFixed(1) + ' km');
+  set('#loc-accuracy', String(Math.round(loc.accuracy || 0)));
+  set('#loc-updated', loc.updatedAt ? trsTimeAgo(loc.updatedAt) : '—');
+  const gmaps = $('#loc-gmaps');
+  if (gmaps) gmaps.href = `https://www.google.com/maps/dir/?api=1&origin=${TRS.restaurant.lat},${TRS.restaurant.lng}&destination=${loc.lat},${loc.lng}&travelmode=driving`;
+  const ll = [loc.lat, loc.lng];
+  if (locMap && locMarkers.cust) {
+    locMarkers.cust.setLatLng(ll);
+    if (locLocIcon) locMarkers.cust.setIcon(locLocIcon(live ? '📍' : '📌', live ? 'Customer · LIVE' : 'Customer · last seen'));
+    if (locRoute) locRoute.setLatLngs([[TRS.restaurant.lat, TRS.restaurant.lng], ll]);
+    if (locAcc) { try { locAcc.setLatLng(ll); locAcc.setRadius(loc.accuracy || 20); } catch (e) {} }
+  }
 }
 
 /* ============ STATS ============ */
@@ -2766,6 +3099,11 @@ function orderCardHTML(o) {
   if (s === 'out_for_delivery') row.push(`<button class="oa-btn oa-done" data-action="delivered" data-id="${id}">✅ Mark Delivered</button>`);
   if (['preparing', 'out_for_delivery'].includes(s)) row.push(`<button class="oa-btn oa-sim" data-action="simulate" data-id="${id}">${sims[id] ? '⏹ Stop Simulation' : '📍 Simulate Rider GPS'}</button>`);
   if (['placed', 'accepted', 'preparing'].includes(s)) row.push(`<button class="oa-btn oa-cancel" data-action="cancel" data-id="${id}">✕ Cancel</button>`);
+  const custLoc = o.customerLocation;
+  if (custLoc && custLoc.lat) {
+    const dist = haversineKm(TRS.restaurant, custLoc).toFixed(1);
+    row.push(`<button class="oa-btn oa-loc ${custLoc.sharing ? 'live' : ''}" data-action="locate" data-id="${id}">${custLoc.sharing ? '📍 LIVE · ' : '📍 Last · '}${dist} km</button>`);
+  }
   row.push(`<button class="oa-btn oa-chat" data-action="chat-toggle" data-id="${id}">💬 Chat <span class="unread" style="display:none;background:#dc2626;color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:.62rem;align-items:center;justify-content:center;padding:0 5px;margin-left:2px"></span></button>`);
 
   const payBadge = o.paymentMethod === 'cod'
@@ -2831,6 +3169,7 @@ document.addEventListener('click', e => {
       return;
     }
     if (action === 'simulate') { toggleSimulate(id, btn); return; }
+    if (action === 'locate') { openLocModal(id); return; }
     const mapStatus = { accept: 'accepted', preparing: 'preparing', out: 'out_for_delivery', delivered: 'delivered' };
     if (mapStatus[action]) {
       DB.updateStatus(id, mapStatus[action]).then(() => {
@@ -2895,7 +3234,7 @@ function toggleSimulate(id, btn) {
 let lastOrdersSig = '';
 function ordersSignature(list) {
   // Rider GPS coords change constantly during simulation but are NOT shown on cards — exclude them
-  return list.map(o => [o.id || o.key, o.status, o.total, o.paymentStatus, (o.items || []).length, Object.keys(o.chat || {}).length, o.customerName].join('|')).join('~');
+  return list.map(o => { const l = o.customerLocation; return [o.id || o.key, o.status, o.total, o.paymentStatus, (o.items || []).length, Object.keys(o.chat || {}).length, o.customerName, l ? (l.sharing ? 'L1' : 'L0') : 'L-'].join('|'); }).join('~');
 }
 
 let menuAdminWired = false;
@@ -3099,6 +3438,6 @@ window.TRSAdmin = { boot: function () { if (adminBooted) return; adminBooted = t
 })();
 
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a635b77f4e6040a5',t:'MTc5NjE2NjExOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a635b77f4e6040a5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63825a55f7a0cdc',t:'MTc5NjE5MTYwMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63825a55f7a0cdc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
